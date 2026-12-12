@@ -1,0 +1,1280 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>tsls.matching &#8212; Tsls manual</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=0fc419ee" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/tsls/matching';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  <script data-goatcounter="https://tskit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">&#9888; This is an early alpha release which we do not recommend for downstream use.</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">tsls<br/>
+version 0.1.0a1
+</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Using tsls</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../likelihood_model.html">The likelihood model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../python-api.html">Python API</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Miscellaneous</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for tsls.matching</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">The Li and Stephens HMM on a tree sequence.</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">concurrent.futures</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">itertools</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">queue</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">_tsls</span>
+
+<span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_site_alleles</span><span class="p">(</span><span class="n">alleles</span><span class="p">,</span> <span class="n">num_sites</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the (alleles, num_alleles) tuple giving the specified alleles in</span>
+<span class="sd">    the form _tsls.Index takes them: the concatenation of each site's</span>
+<span class="sd">    list of alleles, and the number of alleles at each site. alleles is</span>
+<span class="sd">    either one list of alleles for every site, or a list of alleles for each</span>
+<span class="sd">    site, as a sequence of sequences or a 2D array, in which trailing empty</span>
+<span class="sd">    strings are padding.</span>
+<span class="sd">    """</span>
+    <span class="n">per_site</span> <span class="o">=</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">alleles</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="ow">and</span> <span class="n">alleles</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">2</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">per_site</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">alleles</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+        <span class="n">alleles</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">alleles</span><span class="p">)</span>
+        <span class="n">per_site</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">alleles</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">alleles</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">str</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">per_site</span><span class="p">:</span>
+        <span class="n">alleles</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">allele</span><span class="p">)</span> <span class="k">for</span> <span class="n">allele</span> <span class="ow">in</span> <span class="n">alleles</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">alleles</span><span class="p">))</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">alleles</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Alleles must be unique"</span><span class="p">)</span>
+        <span class="n">num_alleles</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">num_sites</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">alleles</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint64</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">alleles</span> <span class="o">*</span> <span class="n">num_sites</span><span class="p">,</span> <span class="n">num_alleles</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">alleles</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="n">alleles</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">object</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">alleles</span><span class="p">]</span>
+        <span class="n">width</span> <span class="o">=</span> <span class="nb">max</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">),</span> <span class="n">default</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">),</span> <span class="n">width</span><span class="p">),</span> <span class="s2">""</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">rows</span><span class="p">):</span>
+            <span class="n">table</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">row</span><span class="p">)]</span> <span class="o">=</span> <span class="n">row</span>
+    <span class="k">if</span> <span class="n">table</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">num_sites</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Per-site alleles must have one row for each of the </span><span class="si">{</span><span class="n">num_sites</span><span class="si">}</span><span class="s2"> sites"</span>
+        <span class="p">)</span>
+    <span class="n">present</span> <span class="o">=</span> <span class="n">table</span> <span class="o">!=</span> <span class="s2">""</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">present</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:]</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">present</span><span class="p">[:,</span> <span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">"Empty strings in per-site alleles must come after all the alleles "</span>
+            <span class="s2">"of a site (they are padding)"</span>
+        <span class="p">)</span>
+    <span class="n">num_alleles</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">present</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint64</span><span class="p">)</span>
+    <span class="n">flat</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">allele</span><span class="p">)</span> <span class="k">for</span> <span class="n">allele</span> <span class="ow">in</span> <span class="n">table</span><span class="p">[</span><span class="n">present</span><span class="p">]]</span>
+    <span class="k">return</span> <span class="n">flat</span><span class="p">,</span> <span class="n">num_alleles</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_hmm_tables</span><span class="p">(</span><span class="n">ts</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the dictionary encoding of the tables of the specified tree</span>
+<span class="sd">    sequence, with only what the HMM needs: the nodes, edges, sites and</span>
+<span class="sd">    mutations without their metadata, and the indexes. The columns are</span>
+<span class="sd">    views of the tree sequence's memory, so nothing is copied here.</span>
+<span class="sd">    """</span>
+    <span class="n">tables</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">tables</span>
+    <span class="n">nodes</span> <span class="o">=</span> <span class="n">tables</span><span class="o">.</span><span class="n">nodes</span>
+    <span class="n">edges</span> <span class="o">=</span> <span class="n">tables</span><span class="o">.</span><span class="n">edges</span>
+    <span class="n">sites</span> <span class="o">=</span> <span class="n">tables</span><span class="o">.</span><span class="n">sites</span>
+    <span class="n">mutations</span> <span class="o">=</span> <span class="n">tables</span><span class="o">.</span><span class="n">mutations</span>
+    <span class="n">indexes</span> <span class="o">=</span> <span class="n">tables</span><span class="o">.</span><span class="n">indexes</span>
+    <span class="n">no_bytes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int8</span><span class="p">)</span>
+    <span class="n">no_offset</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint64</span><span class="p">)</span>
+    <span class="n">no_ids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+    <span class="n">no_values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"sequence_length"</span><span class="p">:</span> <span class="n">ts</span><span class="o">.</span><span class="n">sequence_length</span><span class="p">,</span>
+        <span class="c1"># The individual and population of a node refer to tables that are</span>
+        <span class="c1"># left empty, so they are left out.</span>
+        <span class="s2">"nodes"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"flags"</span><span class="p">:</span> <span class="n">nodes</span><span class="o">.</span><span class="n">flags</span><span class="p">,</span> <span class="s2">"time"</span><span class="p">:</span> <span class="n">nodes</span><span class="o">.</span><span class="n">time</span><span class="p">},</span>
+        <span class="s2">"edges"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"left"</span><span class="p">:</span> <span class="n">edges</span><span class="o">.</span><span class="n">left</span><span class="p">,</span>
+            <span class="s2">"right"</span><span class="p">:</span> <span class="n">edges</span><span class="o">.</span><span class="n">right</span><span class="p">,</span>
+            <span class="s2">"parent"</span><span class="p">:</span> <span class="n">edges</span><span class="o">.</span><span class="n">parent</span><span class="p">,</span>
+            <span class="s2">"child"</span><span class="p">:</span> <span class="n">edges</span><span class="o">.</span><span class="n">child</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="s2">"sites"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"position"</span><span class="p">:</span> <span class="n">sites</span><span class="o">.</span><span class="n">position</span><span class="p">,</span>
+            <span class="s2">"ancestral_state"</span><span class="p">:</span> <span class="n">sites</span><span class="o">.</span><span class="n">ancestral_state</span><span class="p">,</span>
+            <span class="s2">"ancestral_state_offset"</span><span class="p">:</span> <span class="n">sites</span><span class="o">.</span><span class="n">ancestral_state_offset</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="c1"># tskit checks the mutation parents when it builds a tree sequence.</span>
+        <span class="c1"># The times are left out, so that they are all unknown.</span>
+        <span class="s2">"mutations"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"site"</span><span class="p">:</span> <span class="n">mutations</span><span class="o">.</span><span class="n">site</span><span class="p">,</span>
+            <span class="s2">"node"</span><span class="p">:</span> <span class="n">mutations</span><span class="o">.</span><span class="n">node</span><span class="p">,</span>
+            <span class="s2">"parent"</span><span class="p">:</span> <span class="n">mutations</span><span class="o">.</span><span class="n">parent</span><span class="p">,</span>
+            <span class="s2">"derived_state"</span><span class="p">:</span> <span class="n">mutations</span><span class="o">.</span><span class="n">derived_state</span><span class="p">,</span>
+            <span class="s2">"derived_state_offset"</span><span class="p">:</span> <span class="n">mutations</span><span class="o">.</span><span class="n">derived_state_offset</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="s2">"indexes"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"edge_insertion_order"</span><span class="p">:</span> <span class="n">indexes</span><span class="o">.</span><span class="n">edge_insertion_order</span><span class="p">,</span>
+            <span class="s2">"edge_removal_order"</span><span class="p">:</span> <span class="n">indexes</span><span class="o">.</span><span class="n">edge_removal_order</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="s2">"individuals"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"flags"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint32</span><span class="p">)},</span>
+        <span class="s2">"migrations"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"left"</span><span class="p">:</span> <span class="n">no_values</span><span class="p">,</span>
+            <span class="s2">"right"</span><span class="p">:</span> <span class="n">no_values</span><span class="p">,</span>
+            <span class="s2">"node"</span><span class="p">:</span> <span class="n">no_ids</span><span class="p">,</span>
+            <span class="s2">"source"</span><span class="p">:</span> <span class="n">no_ids</span><span class="p">,</span>
+            <span class="s2">"dest"</span><span class="p">:</span> <span class="n">no_ids</span><span class="p">,</span>
+            <span class="s2">"time"</span><span class="p">:</span> <span class="n">no_values</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="s2">"populations"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"metadata"</span><span class="p">:</span> <span class="n">no_bytes</span><span class="p">,</span> <span class="s2">"metadata_offset"</span><span class="p">:</span> <span class="n">no_offset</span><span class="p">},</span>
+        <span class="s2">"provenances"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"timestamp"</span><span class="p">:</span> <span class="n">no_bytes</span><span class="p">,</span>
+            <span class="s2">"timestamp_offset"</span><span class="p">:</span> <span class="n">no_offset</span><span class="p">,</span>
+            <span class="s2">"record"</span><span class="p">:</span> <span class="n">no_bytes</span><span class="p">,</span>
+            <span class="s2">"record_offset"</span><span class="p">:</span> <span class="n">no_offset</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">}</span>
+
+
+<div class="viewcode-block" id="Index">
+<a class="viewcode-back" href="../../python-api.html#tsls.Index">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Index</span><span class="p">(</span><span class="n">_tsls</span><span class="o">.</span><span class="n">Index</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    The read-only data that the HMM needs from a tskit tree sequence: a copy</span>
+<span class="sd">    of the tree sequence in the form the HMM reads, with its alleles encoded</span>
+<span class="sd">    as integers. An Index does not change after it is built, so it can be</span>
+<span class="sd">    shared between HMMs, including HMMs in different threads, and is then</span>
+<span class="sd">    only built once.</span>
+
+<span class="sd">    By default the alleles are numbered at each site as tskit does: the</span>
+<span class="sd">    ancestral state is 0 and derived states are numbered from 1 in order of</span>
+<span class="sd">    their first appearance at the site. This default gives every site at</span>
+<span class="sd">    least two allele indices.</span>
+
+<span class="sd">    Otherwise, ``alleles`` gives the alleles, and every state is its index</span>
+<span class="sd">    in the list of alleles of its site. It is either:</span>
+
+<span class="sd">    - one list of alleles (strings) for every site; or</span>
+<span class="sd">    - a list of alleles for each site, as a sequence of sequences or a 2D</span>
+<span class="sd">      array with one row for each site. Trailing empty strings in a row are</span>
+<span class="sd">      padding.</span>
+
+<span class="sd">    The number of alleles at a site is then the length of its list, and a</span>
+<span class="sd">    haplotype can have any of them at the site, whether or not they are in</span>
+<span class="sd">    the tree sequence there. Every ancestral and derived state must be in</span>
+<span class="sd">    its site's list, the alleles of a site must be unique, and a site can</span>
+<span class="sd">    have at most 127 alleles.</span>
+
+<span class="sd">    :param tskit.TreeSequence ts: The tree sequence.</span>
+<span class="sd">    :param alleles: The alleles, as described above. The default is to</span>
+<span class="sd">        number the alleles at each site as tskit does.</span>
+
+<span class="sd">    The attributes of an Index are:</span>
+
+<span class="sd">    - ``ts``: the :class:`tskit.TreeSequence`.</span>
+<span class="sd">    - ``alleles``: the ``alleles`` argument.</span>
+<span class="sd">    - ``num_nodes``: the number of nodes.</span>
+<span class="sd">    - ``num_sites``: the number of sites.</span>
+<span class="sd">    - ``num_alleles``: an array of the number of alleles at each site,</span>
+<span class="sd">      which sets the emission probabilities (see</span>
+<span class="sd">      :func:`tsls.mismatch_odds`).</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ts</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">alleles</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="n">flat_alleles</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">num_alleles</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">alleles</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">flat_alleles</span><span class="p">,</span> <span class="n">num_alleles</span> <span class="o">=</span> <span class="n">_site_alleles</span><span class="p">(</span><span class="n">alleles</span><span class="p">,</span> <span class="n">ts</span><span class="o">.</span><span class="n">num_sites</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ts</span> <span class="o">=</span> <span class="n">ts</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">alleles</span> <span class="o">=</span> <span class="n">alleles</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">_hmm_tables</span><span class="p">(</span><span class="n">ts</span><span class="p">),</span> <span class="n">alleles</span><span class="o">=</span><span class="n">flat_alleles</span><span class="p">,</span> <span class="n">num_alleles</span><span class="o">=</span><span class="n">num_alleles</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="CompressedMatrix">
+<a class="viewcode-back" href="../../python-api.html#tsls.CompressedMatrix">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">CompressedMatrix</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    The values computed by the Viterbi, forward or backward algorithm:</span>
+<span class="sd">    :meth:`tsls.Hmm.forward_matrix` and :meth:`tsls.Hmm.backward_matrix`</span>
+<span class="sd">    return one, and :meth:`tsls.Hmm.viterbi_matrix` returns one as the</span>
+<span class="sd">    ``matrix`` of its :class:`tsls.ViterbiMatch`. At each site it stores a</span>
+<span class="sd">    list of (node, value) pairs, and the value of a node in the tree is the</span>
+<span class="sd">    value of its nearest ancestor (including itself) in this list.</span>
+
+<span class="sd">    Viterbi values are scaled by the best score at each matched site.</span>
+
+<span class="sd">    The attributes of a CompressedMatrix are:</span>
+
+<span class="sd">    - ``ts``: the :class:`tskit.TreeSequence`.</span>
+<span class="sd">    - ``normalisation_factor``: an array of the normalisation factor of</span>
+<span class="sd">      each site.</span>
+<span class="sd">    - ``offsets``: an array with one more value than there are sites. The</span>
+<span class="sd">      pairs of site j are ``offsets[j]`` to ``offsets[j + 1]`` of ``nodes``</span>
+<span class="sd">      and ``values``.</span>
+<span class="sd">    - ``nodes``, ``values``: arrays of the node and the value of each pair.</span>
+<span class="sd">    - ``flags``: for Viterbi, an array that is 1 for each pair whose node</span>
+<span class="sd">      uses the recombination transition at the site. For forward and backward it is None.</span>
+<span class="sd">    - ``num_sites``: the number of sites.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ts</span><span class="p">,</span> <span class="n">normalisation_factor</span><span class="p">,</span> <span class="n">offsets</span><span class="p">,</span> <span class="n">nodes</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">flags</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ts</span> <span class="o">=</span> <span class="n">ts</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">normalisation_factor</span> <span class="o">=</span> <span class="n">normalisation_factor</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">offsets</span> <span class="o">=</span> <span class="n">offsets</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nodes</span> <span class="o">=</span> <span class="n">nodes</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">values</span> <span class="o">=</span> <span class="n">values</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">flags</span> <span class="o">=</span> <span class="n">flags</span>
+
+<div class="viewcode-block" id="CompressedMatrix.dump">
+<a class="viewcode-back" href="../../python-api.html#tsls.CompressedMatrix.dump">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">dump</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Save the matrix to a ``.npz`` file, which</span>
+<span class="sd">        :func:`tsls.load_compressed_matrix` loads given the same tree</span>
+<span class="sd">        sequence. The contents of the file are experimental, and files may</span>
+<span class="sd">        not be readable by later versions of tsls.</span>
+
+<span class="sd">        :param path: The path of the file.</span>
+<span class="sd">        """</span>
+        <span class="n">arrays</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"normalisation_factor"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">normalisation_factor</span><span class="p">,</span>
+            <span class="s2">"offsets"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">offsets</span><span class="p">,</span>
+            <span class="s2">"nodes"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">nodes</span><span class="p">,</span>
+            <span class="s2">"values"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+            <span class="s2">"sites_position"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">ts</span><span class="o">.</span><span class="n">sites_position</span><span class="p">,</span>
+            <span class="s2">"num_nodes"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ts</span><span class="o">.</span><span class="n">num_nodes</span><span class="p">),</span>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">flags</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">arrays</span><span class="p">[</span><span class="s2">"flags"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">flags</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">savez_compressed</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="o">**</span><span class="n">arrays</span><span class="p">)</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">num_sites</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">normalisation_factor</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">log_likelihood</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Sum of the logs of the site normalisation factors. For a forward</span>
+<span class="sd">        matrix, see :ref:`sec_likelihood_model` for its interpretation.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">normalisation_factor</span><span class="p">)))</span>
+
+<div class="viewcode-block" id="CompressedMatrix.get_site">
+<a class="viewcode-back" href="../../python-api.html#tsls.CompressedMatrix.get_site">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_site</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">site</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the pairs stored for a site.</span>
+
+<span class="sd">        :param int site: The site.</span>
+<span class="sd">        :return: The ``(nodes, values)`` tuple of arrays.</span>
+<span class="sd">        """</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">offsets</span><span class="p">[</span><span class="n">site</span><span class="p">]</span>
+        <span class="n">stop</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">offsets</span><span class="p">[</span><span class="n">site</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">stop</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">stop</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="CompressedMatrix.decode">
+<a class="viewcode-back" href="../../python-api.html#tsls.CompressedMatrix.decode">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">decode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the values of the selected nodes at every site as a dense array.</span>
+
+<span class="sd">        For a windowed Viterbi run, use :meth:`get_site` within the window.</span>
+<span class="sd">        Decoding requires stored values at every site with active nodes.</span>
+
+<span class="sd">        :param nodes: The nodes. The default is every node.</span>
+<span class="sd">        :return: An array with a row for each site and a column for each</span>
+<span class="sd">            of the nodes. Nodes that are not in the tree at a site have the</span>
+<span class="sd">            value 0.</span>
+<span class="sd">        """</span>
+        <span class="n">N</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ts</span><span class="o">.</span><span class="n">num_nodes</span>
+        <span class="k">if</span> <span class="n">nodes</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">nodes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
+        <span class="n">nodes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+        <span class="n">D</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">num_sites</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">nodes</span><span class="p">)))</span>
+        <span class="k">for</span> <span class="n">tree</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ts</span><span class="o">.</span><span class="n">trees</span><span class="p">():</span>
+            <span class="c1"># The parent array has an extra entry for the virtual root, which</span>
+            <span class="c1"># is the parent of the roots (index -1) and never has a value.</span>
+            <span class="n">parent</span> <span class="o">=</span> <span class="n">tree</span><span class="o">.</span><span class="n">parent_array</span>
+            <span class="n">in_tree</span> <span class="o">=</span> <span class="p">(</span><span class="n">parent</span><span class="p">[:</span><span class="n">N</span><span class="p">]</span> <span class="o">!=</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">tree</span><span class="o">.</span><span class="n">num_children_array</span><span class="p">[:</span><span class="n">N</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">site</span> <span class="ow">in</span> <span class="n">tree</span><span class="o">.</span><span class="n">sites</span><span class="p">():</span>
+                <span class="n">site_nodes</span><span class="p">,</span> <span class="n">site_values</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_site</span><span class="p">(</span><span class="n">site</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+                <span class="n">value</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+                <span class="n">value</span><span class="p">[</span><span class="n">site_nodes</span><span class="p">]</span> <span class="o">=</span> <span class="n">site_values</span>
+                <span class="c1"># Each node takes the value of its nearest ancestor with a</span>
+                <span class="c1"># value: at each step, copy values from the ancestor and move</span>
+                <span class="c1"># up a level, so this takes as many steps as the tree is deep.</span>
+                <span class="n">ancestor</span> <span class="o">=</span> <span class="n">parent</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+                <span class="n">unset</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">in_tree</span> <span class="o">&amp;</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">value</span><span class="p">[:</span><span class="n">N</span><span class="p">]))[</span><span class="mi">0</span><span class="p">]</span>
+                <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">unset</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">ancestor</span><span class="p">[</span><span class="n">unset</span><span class="p">]</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Node in tree with no stored ancestor"</span><span class="p">)</span>
+                    <span class="n">value</span><span class="p">[</span><span class="n">unset</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span><span class="p">[</span><span class="n">ancestor</span><span class="p">[</span><span class="n">unset</span><span class="p">]]</span>
+                    <span class="n">ancestor</span><span class="p">[</span><span class="n">unset</span><span class="p">]</span> <span class="o">=</span> <span class="n">parent</span><span class="p">[</span><span class="n">ancestor</span><span class="p">[</span><span class="n">unset</span><span class="p">]]</span>
+                    <span class="n">unset</span> <span class="o">=</span> <span class="n">unset</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">value</span><span class="p">[</span><span class="n">unset</span><span class="p">])]</span>
+                <span class="n">D</span><span class="p">[</span><span class="n">site</span><span class="o">.</span><span class="n">id</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">in_tree</span><span class="p">[</span><span class="n">nodes</span><span class="p">],</span> <span class="n">value</span><span class="p">[</span><span class="n">nodes</span><span class="p">],</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">D</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="load_compressed_matrix">
+<a class="viewcode-back" href="../../python-api.html#tsls.load_compressed_matrix">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_compressed_matrix</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">ts</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Load a matrix that :meth:`tsls.CompressedMatrix.dump` saved.</span>
+
+<span class="sd">    :param path: The path of the file.</span>
+<span class="sd">    :param tskit.TreeSequence ts: The tree sequence the matrix was computed</span>
+<span class="sd">        on.</span>
+<span class="sd">    :return: The :class:`tsls.CompressedMatrix`.</span>
+<span class="sd">    :raises ValueError: If node count or site positions differ.</span>
+<span class="sd">    """</span>
+    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="k">as</span> <span class="n">data</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"num_nodes"</span><span class="p">])</span> <span class="o">!=</span> <span class="n">ts</span><span class="o">.</span><span class="n">num_nodes</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span>
+            <span class="n">data</span><span class="p">[</span><span class="s2">"sites_position"</span><span class="p">],</span> <span class="n">ts</span><span class="o">.</span><span class="n">sites_position</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Compressed matrix does not match the tree sequence"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">CompressedMatrix</span><span class="p">(</span>
+            <span class="n">ts</span><span class="p">,</span>
+            <span class="n">data</span><span class="p">[</span><span class="s2">"normalisation_factor"</span><span class="p">],</span>
+            <span class="n">data</span><span class="p">[</span><span class="s2">"offsets"</span><span class="p">],</span>
+            <span class="n">data</span><span class="p">[</span><span class="s2">"nodes"</span><span class="p">],</span>
+            <span class="n">data</span><span class="p">[</span><span class="s2">"values"</span><span class="p">],</span>
+            <span class="n">data</span><span class="p">[</span><span class="s2">"flags"</span><span class="p">]</span> <span class="k">if</span> <span class="s2">"flags"</span> <span class="ow">in</span> <span class="n">data</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+
+<span class="c1"># The statistics of a Viterbi run that a ViterbiMatch copies from its Hmm.</span>
+<span class="n">_VITERBI_STATISTICS</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"mean_traceback_size"</span><span class="p">,</span>
+    <span class="s2">"mean_num_values"</span><span class="p">,</span>
+    <span class="s2">"max_num_values"</span><span class="p">,</span>
+    <span class="s2">"mean_num_updated"</span><span class="p">,</span>
+    <span class="s2">"mean_delta_size"</span><span class="p">,</span>
+    <span class="s2">"num_sparse_sites"</span><span class="p">,</span>
+    <span class="s2">"mean_num_distinct_values"</span><span class="p">,</span>
+<span class="p">]</span>
+
+
+<div class="viewcode-block" id="ViterbiMatch">
+<a class="viewcode-back" href="../../python-api.html#tsls.ViterbiMatch">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ViterbiMatch</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    The result of the Viterbi algorithm on a haplotype, as</span>
+<span class="sd">    :meth:`tsls.Hmm.viterbi` and :meth:`tsls.Hmm.viterbi_matrix` return it:</span>
+<span class="sd">    the copying path, the haplotype it gives, and statistics of the run.</span>
+
+<span class="sd">    The path covers ``[x, y)``, where x is the position of site ``start``</span>
+<span class="sd">    (0 if ``start`` is 0) and y is the position of site ``end`` (the</span>
+<span class="sd">    sequence length if ``end`` is the number of sites). Each breakpoint is</span>
+<span class="sd">    the position of the first site copied from the next segment.</span>
+
+<span class="sd">    The attributes of a ViterbiMatch are:</span>
+
+<span class="sd">    - ``left``, ``right``, ``parent``: arrays with one value for each</span>
+<span class="sd">      segment of the path, **from right to left** along the sequence:</span>
+<span class="sd">      ``parent`` is copied over ``[left, right)``.</span>
+<span class="sd">    - ``matched_haplotype``: the haplotype of the path, with</span>
+<span class="sd">      :data:`tsls.MISSING_DATA` at the sites outside ``[start, end)``.</span>
+<span class="sd">    - ``start``, ``end``: the sites matched, ``[start, end)``.</span>
+<span class="sd">    - ``matrix``: from :meth:`tsls.Hmm.viterbi_matrix`, the</span>
+<span class="sd">      :class:`tsls.CompressedMatrix` of the values stored in the traceback.</span>
+<span class="sd">      Otherwise None.</span>
+<span class="sd">    - ``mean_traceback_size``: the number of nodes with a value of their</span>
+<span class="sd">      own at a site, averaged over all the sites of the tree sequence.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">left</span><span class="p">,</span>
+        <span class="n">right</span><span class="p">,</span>
+        <span class="n">parent</span><span class="p">,</span>
+        <span class="n">matched_haplotype</span><span class="p">,</span>
+        <span class="n">start</span><span class="p">,</span>
+        <span class="n">end</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">matrix</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">mean_traceback_size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">mean_num_values</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">max_num_values</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">mean_num_updated</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">mean_delta_size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">num_sparse_sites</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">mean_num_distinct_values</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">left</span> <span class="o">=</span> <span class="n">left</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">right</span> <span class="o">=</span> <span class="n">right</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">parent</span> <span class="o">=</span> <span class="n">parent</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">matched_haplotype</span> <span class="o">=</span> <span class="n">matched_haplotype</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">start</span> <span class="o">=</span> <span class="n">start</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">end</span> <span class="o">=</span> <span class="n">end</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">matrix</span> <span class="o">=</span> <span class="n">matrix</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mean_traceback_size</span> <span class="o">=</span> <span class="n">mean_traceback_size</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mean_num_values</span> <span class="o">=</span> <span class="n">mean_num_values</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_num_values</span> <span class="o">=</span> <span class="n">max_num_values</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mean_num_updated</span> <span class="o">=</span> <span class="n">mean_num_updated</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mean_delta_size</span> <span class="o">=</span> <span class="n">mean_delta_size</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">num_sparse_sites</span> <span class="o">=</span> <span class="n">num_sparse_sites</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mean_num_distinct_values</span> <span class="o">=</span> <span class="n">mean_num_distinct_values</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_site_rate</span><span class="p">(</span><span class="n">rate</span><span class="p">,</span> <span class="n">num_sites</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the specified rate as an array with a value for each site, if it</span>
+<span class="sd">    is one value for all of them.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">ndim</span><span class="p">(</span><span class="n">rate</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">rate</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">num_sites</span><span class="p">,</span> <span class="n">rate</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">rate</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_thresholds</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the thresholds that were specified, leaving out the others so</span>
+<span class="sd">    that they take their default values.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">value</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">}</span>
+
+
+<div class="viewcode-block" id="Hmm">
+<a class="viewcode-back" href="../../python-api.html#tsls.Hmm">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Hmm</span><span class="p">(</span><span class="n">_tsls</span><span class="o">.</span><span class="n">Hmm</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    The Li and Stephens HMM for matching haplotypes against a tree sequence,</span>
+<span class="sd">    with the Viterbi, forward and backward algorithms.</span>
+
+<span class="sd">    Each run takes an int8 haplotype array with one entry per site. Each</span>
+<span class="sd">    entry is an allele index or :data:`tsls.MISSING_DATA`. Recombination and</span>
+<span class="sd">    mismatch can each be a scalar or an array with one entry per site. Mismatch</span>
+<span class="sd">    gives the probability of each particular alternative allele.</span>
+
+<span class="sd">    Thresholds apply to one run. After normalisation, ``likelihood_threshold``</span>
+<span class="sd">    floors small values (default: the smallest positive normal float64).</span>
+<span class="sd">    In Viterbi, ``prune_threshold`` sets values below this fraction of the</span>
+<span class="sd">    best to the floor. The experimental ``relative_prune_threshold`` applies</span>
+<span class="sd">    the same cutoff relative to the site maximum in all three algorithms.</span>
+<span class="sd">    Both pruning thresholds default to zero. See :ref:`sec_likelihood_model`</span>
+<span class="sd">    for the effect on results.</span>
+
+<span class="sd">    Reuse an Hmm across runs in one thread. For concurrent runs, share a</span>
+<span class="sd">    :class:`tsls.Index` and create one Hmm per thread, or use</span>
+<span class="sd">    :class:`tsls.MatchingManager`.</span>
+
+<span class="sd">    :param ts: The tree sequence to match against: a</span>
+<span class="sd">        :class:`tskit.TreeSequence`, or a :class:`tsls.Index` to share one</span>
+<span class="sd">        between HMMs.</span>
+<span class="sd">    :param alleles: The alleles, as in :class:`tsls.Index`. This can only</span>
+<span class="sd">        be given with a :class:`tskit.TreeSequence`.</span>
+<span class="sd">    :param bool sparse: *For tuning and tests; may change.* If False,</span>
+<span class="sd">        Viterbi processes every site in full.</span>
+<span class="sd">    :param int index_min_sites: *For tuning and tests; may change.* Viterbi</span>
+<span class="sd">        processes sites sparsely in trees with at least this many sites</span>
+<span class="sd">        left. The default is 16.</span>
+<span class="sd">    :param bool count_distinct: *For tuning and tests; may change.* Record</span>
+<span class="sd">        the mean number of distinct values per site in Viterbi, in</span>
+<span class="sd">        ``mean_num_distinct_values``.</span>
+<span class="sd">    :param bool extended_checks: *For tests.* Check the internal state as</span>
+<span class="sd">        the algorithms run, which is slow.</span>
+
+<span class="sd">    The attributes of an Hmm are:</span>
+
+<span class="sd">    - ``ts``: the :class:`tskit.TreeSequence`.</span>
+<span class="sd">    - ``index``: the :class:`tsls.Index`.</span>
+<span class="sd">    - ``total_memory``: the memory held for the Viterbi traceback, in bytes.</span>
+<span class="sd">      This grows to what the largest run needed, and is kept for the runs</span>
+<span class="sd">      after it. The rest of the working memory is not counted: it is in</span>
+<span class="sd">      proportion to the number of nodes, and does not change.</span>
+<span class="sd">    - ``mean_traceback_size``: the number of nodes with a value of their</span>
+<span class="sd">      own at a site in the last Viterbi run, averaged over all the sites of</span>
+<span class="sd">      the tree sequence.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">ts</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">alleles</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">sparse</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">index_min_sites</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">count_distinct</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">extended_checks</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">):</span>
+        <span class="n">index</span> <span class="o">=</span> <span class="n">ts</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ts</span><span class="p">,</span> <span class="n">Index</span><span class="p">):</span>
+            <span class="n">index</span> <span class="o">=</span> <span class="n">Index</span><span class="p">(</span><span class="n">ts</span><span class="p">,</span> <span class="n">alleles</span><span class="o">=</span><span class="n">alleles</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">alleles</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Specify alleles when making the tsls.Index"</span><span class="p">)</span>
+        <span class="n">kwargs</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"extended_checks"</span><span class="p">:</span> <span class="n">extended_checks</span><span class="p">,</span>
+            <span class="s2">"count_distinct"</span><span class="p">:</span> <span class="n">count_distinct</span><span class="p">,</span>
+            <span class="s2">"sparse"</span><span class="p">:</span> <span class="n">sparse</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="n">index_min_sites</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">kwargs</span><span class="p">[</span><span class="s2">"index_min_sites"</span><span class="p">]</span> <span class="o">=</span> <span class="n">index_min_sites</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">index</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ts</span> <span class="o">=</span> <span class="n">index</span><span class="o">.</span><span class="n">ts</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_viterbi_match</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">result</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the ViterbiMatch for the result of the Viterbi run that has</span>
+<span class="sd">        just finished on the sites [start, end).</span>
+<span class="sd">        """</span>
+        <span class="n">path_len</span><span class="p">,</span> <span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">,</span> <span class="n">parent</span><span class="p">,</span> <span class="n">matched</span> <span class="o">=</span> <span class="n">result</span><span class="p">[:</span><span class="mi">5</span><span class="p">]</span>
+        <span class="n">matrix</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">5</span><span class="p">:</span>
+            <span class="n">matrix</span> <span class="o">=</span> <span class="n">CompressedMatrix</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ts</span><span class="p">,</span> <span class="o">*</span><span class="n">result</span><span class="p">[</span><span class="mi">5</span><span class="p">])</span>
+        <span class="n">statistics</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">_VITERBI_STATISTICS</span><span class="p">}</span>
+        <span class="k">return</span> <span class="n">ViterbiMatch</span><span class="p">(</span>
+            <span class="n">left</span><span class="p">[:</span><span class="n">path_len</span><span class="p">],</span>
+            <span class="n">right</span><span class="p">[:</span><span class="n">path_len</span><span class="p">],</span>
+            <span class="n">parent</span><span class="p">[:</span><span class="n">path_len</span><span class="p">],</span>
+            <span class="n">matched</span><span class="p">,</span>
+            <span class="n">start</span><span class="p">,</span>
+            <span class="n">end</span><span class="p">,</span>
+            <span class="n">matrix</span><span class="o">=</span><span class="n">matrix</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">statistics</span><span class="p">,</span>
+        <span class="p">)</span>
+
+<div class="viewcode-block" id="Hmm.viterbi">
+<a class="viewcode-back" href="../../python-api.html#tsls.Hmm.viterbi">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">viterbi</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">h</span><span class="p">,</span>
+        <span class="n">recombination</span><span class="p">,</span>
+        <span class="n">mismatch</span><span class="p">,</span>
+        <span class="n">start</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+        <span class="n">end</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">likelihood_threshold</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">prune_threshold</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">relative_prune_threshold</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Run the Viterbi algorithm on a haplotype over the sites</span>
+<span class="sd">        ``[start, end)``, and return the copying path and the haplotype it</span>
+<span class="sd">        gives. Among equally likely paths, which one is returned is not</span>
+<span class="sd">        specified, and can change between versions of tsls.</span>
+
+<span class="sd">        :param h: The haplotype.</span>
+<span class="sd">        :param recombination: The recombination probability at each site.</span>
+<span class="sd">        :param mismatch: The probability of each alternative allele at each site.</span>
+<span class="sd">        :param int start: The first site to match.</span>
+<span class="sd">        :param int end: One past the last site to match. The default is the</span>
+<span class="sd">            number of sites.</span>
+<span class="sd">        :param float likelihood_threshold: See :class:`tsls.Hmm`.</span>
+<span class="sd">        :param float prune_threshold: See :class:`tsls.Hmm`.</span>
+<span class="sd">        :param float relative_prune_threshold: See :class:`tsls.Hmm`.</span>
+<span class="sd">        :return: The :class:`tsls.ViterbiMatch`.</span>
+<span class="sd">        :raises tsls.MatchImpossible: If no path has a likelihood above zero.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">end</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">end</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ts</span><span class="o">.</span><span class="n">num_sites</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">viterbi</span><span class="p">(</span>
+            <span class="n">h</span><span class="p">,</span>
+            <span class="n">_site_rate</span><span class="p">(</span><span class="n">recombination</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ts</span><span class="o">.</span><span class="n">num_sites</span><span class="p">),</span>
+            <span class="n">_site_rate</span><span class="p">(</span><span class="n">mismatch</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ts</span><span class="o">.</span><span class="n">num_sites</span><span class="p">),</span>
+            <span class="n">start</span><span class="p">,</span>
+            <span class="n">end</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">_thresholds</span><span class="p">(</span>
+                <span class="n">likelihood_threshold</span><span class="o">=</span><span class="n">likelihood_threshold</span><span class="p">,</span>
+                <span class="n">prune_threshold</span><span class="o">=</span><span class="n">prune_threshold</span><span class="p">,</span>
+                <span class="n">relative_prune_threshold</span><span class="o">=</span><span class="n">relative_prune_threshold</span><span class="p">,</span>
+            <span class="p">),</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_viterbi_match</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Hmm.viterbi_matrix">
+<a class="viewcode-back" href="../../python-api.html#tsls.Hmm.viterbi_matrix">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">viterbi_matrix</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">h</span><span class="p">,</span>
+        <span class="n">recombination</span><span class="p">,</span>
+        <span class="n">mismatch</span><span class="p">,</span>
+        <span class="n">start</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+        <span class="n">end</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">likelihood_threshold</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">prune_threshold</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">relative_prune_threshold</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Run the Viterbi algorithm as :meth:`viterbi` does, and also return</span>
+<span class="sd">        the values stored in the traceback.</span>
+
+<span class="sd">        :param h: The haplotype.</span>
+<span class="sd">        :param recombination: The recombination probability at each site.</span>
+<span class="sd">        :param mismatch: The probability of each alternative allele at each site.</span>
+<span class="sd">        :param int start: The first site to match.</span>
+<span class="sd">        :param int end: One past the last site to match. The default is the</span>
+<span class="sd">            number of sites.</span>
+<span class="sd">        :param float likelihood_threshold: See :class:`tsls.Hmm`.</span>
+<span class="sd">        :param float prune_threshold: See :class:`tsls.Hmm`.</span>
+<span class="sd">        :param float relative_prune_threshold: See :class:`tsls.Hmm`.</span>
+<span class="sd">        :return: The :class:`tsls.ViterbiMatch`, whose ``matrix`` is the</span>
+<span class="sd">            :class:`tsls.CompressedMatrix` of the values stored in the</span>
+<span class="sd">            traceback.</span>
+<span class="sd">        :raises tsls.MatchImpossible: If no path has a likelihood above zero.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">end</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">end</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ts</span><span class="o">.</span><span class="n">num_sites</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">viterbi_matrix</span><span class="p">(</span>
+            <span class="n">h</span><span class="p">,</span>
+            <span class="n">_site_rate</span><span class="p">(</span><span class="n">recombination</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ts</span><span class="o">.</span><span class="n">num_sites</span><span class="p">),</span>
+            <span class="n">_site_rate</span><span class="p">(</span><span class="n">mismatch</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ts</span><span class="o">.</span><span class="n">num_sites</span><span class="p">),</span>
+            <span class="n">start</span><span class="p">,</span>
+            <span class="n">end</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">_thresholds</span><span class="p">(</span>
+                <span class="n">likelihood_threshold</span><span class="o">=</span><span class="n">likelihood_threshold</span><span class="p">,</span>
+                <span class="n">prune_threshold</span><span class="o">=</span><span class="n">prune_threshold</span><span class="p">,</span>
+                <span class="n">relative_prune_threshold</span><span class="o">=</span><span class="n">relative_prune_threshold</span><span class="p">,</span>
+            <span class="p">),</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_viterbi_match</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Hmm.forward_matrix">
+<a class="viewcode-back" href="../../python-api.html#tsls.Hmm.forward_matrix">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward_matrix</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">h</span><span class="p">,</span>
+        <span class="n">recombination</span><span class="p">,</span>
+        <span class="n">mismatch</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">likelihood_threshold</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">relative_prune_threshold</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Run the forward algorithm on a haplotype.</span>
+
+<span class="sd">        :param h: The haplotype.</span>
+<span class="sd">        :param recombination: The recombination probability at each site.</span>
+<span class="sd">        :param mismatch: The probability of each alternative allele at each site.</span>
+<span class="sd">        :param float likelihood_threshold: See :class:`tsls.Hmm`.</span>
+<span class="sd">        :param float relative_prune_threshold: See :class:`tsls.Hmm`.</span>
+<span class="sd">        :return: The :class:`tsls.CompressedMatrix` of forward</span>
+<span class="sd">            values, scaled at each site.</span>
+<span class="sd">        :raises tsls.MatchImpossible: If the haplotype has a likelihood of zero.</span>
+<span class="sd">        """</span>
+        <span class="n">arrays</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">forward_matrix</span><span class="p">(</span>
+            <span class="n">h</span><span class="p">,</span>
+            <span class="n">_site_rate</span><span class="p">(</span><span class="n">recombination</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ts</span><span class="o">.</span><span class="n">num_sites</span><span class="p">),</span>
+            <span class="n">_site_rate</span><span class="p">(</span><span class="n">mismatch</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ts</span><span class="o">.</span><span class="n">num_sites</span><span class="p">),</span>
+            <span class="o">**</span><span class="n">_thresholds</span><span class="p">(</span>
+                <span class="n">likelihood_threshold</span><span class="o">=</span><span class="n">likelihood_threshold</span><span class="p">,</span>
+                <span class="n">relative_prune_threshold</span><span class="o">=</span><span class="n">relative_prune_threshold</span><span class="p">,</span>
+            <span class="p">),</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">CompressedMatrix</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ts</span><span class="p">,</span> <span class="o">*</span><span class="n">arrays</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Hmm.backward_matrix">
+<a class="viewcode-back" href="../../python-api.html#tsls.Hmm.backward_matrix">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">backward_matrix</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">h</span><span class="p">,</span>
+        <span class="n">recombination</span><span class="p">,</span>
+        <span class="n">mismatch</span><span class="p">,</span>
+        <span class="n">normalisation_factor</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">likelihood_threshold</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">relative_prune_threshold</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Run the backward algorithm on a haplotype, scaled by the</span>
+<span class="sd">        normalisation factors of its forward matrix. Their elementwise product gives the</span>
+<span class="sd">        node posteriors when flooring and pruning do not affect the values.</span>
+
+<span class="sd">        :param h: The haplotype.</span>
+<span class="sd">        :param recombination: The recombination probability at each site.</span>
+<span class="sd">        :param mismatch: The probability of each alternative allele at each site.</span>
+<span class="sd">        :param normalisation_factor: The ``normalisation_factor`` array of</span>
+<span class="sd">            the :class:`tsls.CompressedMatrix` that :meth:`forward_matrix`</span>
+<span class="sd">            returned for the haplotype, with the same parameters.</span>
+<span class="sd">        :param float likelihood_threshold: See :class:`tsls.Hmm`.</span>
+<span class="sd">        :param float relative_prune_threshold: See :class:`tsls.Hmm`.</span>
+<span class="sd">        :return: The :class:`tsls.CompressedMatrix` of backward</span>
+<span class="sd">            probabilities.</span>
+<span class="sd">        """</span>
+        <span class="n">arrays</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">backward_matrix</span><span class="p">(</span>
+            <span class="n">h</span><span class="p">,</span>
+            <span class="n">_site_rate</span><span class="p">(</span><span class="n">recombination</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ts</span><span class="o">.</span><span class="n">num_sites</span><span class="p">),</span>
+            <span class="n">_site_rate</span><span class="p">(</span><span class="n">mismatch</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ts</span><span class="o">.</span><span class="n">num_sites</span><span class="p">),</span>
+            <span class="n">normalisation_factor</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">_thresholds</span><span class="p">(</span>
+                <span class="n">likelihood_threshold</span><span class="o">=</span><span class="n">likelihood_threshold</span><span class="p">,</span>
+                <span class="n">relative_prune_threshold</span><span class="o">=</span><span class="n">relative_prune_threshold</span><span class="p">,</span>
+            <span class="p">),</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">CompressedMatrix</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ts</span><span class="p">,</span> <span class="o">*</span><span class="n">arrays</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="MatchingManager">
+<a class="viewcode-back" href="../../python-api.html#tsls.MatchingManager">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MatchingManager</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Runs matches against a :class:`tsls.Index` in worker threads. Each</span>
+<span class="sd">    match is given a :class:`tsls.Hmm` that no other match is using. The</span>
+<span class="sd">    Hmms are kept between matches, so that their working memory is</span>
+<span class="sd">    allocated once, and the traceback memory that they hold can be limited.</span>
+
+<span class="sd">    .. code-block:: python</span>
+
+<span class="sd">        def run_match(hmm, h):</span>
+<span class="sd">            return hmm.viterbi(h, recombination, mismatch)</span>
+
+<span class="sd">        with tsls.MatchingManager(index, num_threads=8) as manager:</span>
+<span class="sd">            for match in manager.run(run_match, haplotypes):</span>
+<span class="sd">                ...</span>
+
+<span class="sd">    The manager is a context manager, which calls :meth:`close` at the end</span>
+<span class="sd">    of the ``with`` block to stop the threads and free the Hmms.</span>
+
+<span class="sd">    With a ``memory_limit``, a match is not started while the Hmms hold</span>
+<span class="sd">    more than the limit in total and another match is running, and an Hmm</span>
+<span class="sd">    frees its traceback memory when it ends or is about to start a match</span>
+<span class="sd">    over the limit. Below the limit, nothing is freed. The limit holds back</span>
+<span class="sd">    new matches, and not the ones that are running, so the total can go</span>
+<span class="sd">    over it while they finish. A match always starts when no other is</span>
+<span class="sd">    running, so one match can take more than the limit, and a limit that is</span>
+<span class="sd">    too small runs the matches one at a time. The limit applies to the</span>
+<span class="sd">    ``total_memory`` of each :class:`tsls.Hmm`, which is not available on</span>
+<span class="sd">    Windows: there, any limit runs the matches one at a time.</span>
+
+<span class="sd">    :param tsls.Index index: The index of the tree sequence to match</span>
+<span class="sd">        against.</span>
+<span class="sd">    :param int num_threads: The number of worker threads. The default is 0,</span>
+<span class="sd">        which runs the matches in the calling thread.</span>
+<span class="sd">    :param int memory_limit: The limit on the traceback memory of the Hmms,</span>
+<span class="sd">        in bytes. The default is no limit.</span>
+
+<span class="sd">    The attributes of a MatchingManager are:</span>
+
+<span class="sd">    - ``index``: the :class:`tsls.Index`.</span>
+<span class="sd">    - ``num_threads``: the number of worker threads.</span>
+<span class="sd">    - ``memory_limit``: the memory limit, or None.</span>
+<span class="sd">    - ``total_memory``: the sum of the ``total_memory`` of its Hmms.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">num_threads</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">memory_limit</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">Index</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"index must be a tsls.Index"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">num_threads</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"num_threads must be at least 0"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">memory_limit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">memory_limit</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"memory_limit must be at least 0"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">index</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">num_threads</span> <span class="o">=</span> <span class="n">num_threads</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">memory_limit</span> <span class="o">=</span> <span class="n">memory_limit</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_executor</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">num_threads</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_executor</span> <span class="o">=</span> <span class="n">concurrent</span><span class="o">.</span><span class="n">futures</span><span class="o">.</span><span class="n">ThreadPoolExecutor</span><span class="p">(</span>
+                <span class="n">num_threads</span><span class="p">,</span> <span class="n">thread_name_prefix</span><span class="o">=</span><span class="s2">"tsls-match"</span>
+            <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_closed</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="c1"># Guards the fields below, and the memory of the Hmms that are not</span>
+        <span class="c1"># running. Matches waiting for memory are notified when one ends.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_condition</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Condition</span><span class="p">()</span>
+        <span class="c1"># All the Hmms, which are made as they are needed, and the ones</span>
+        <span class="c1"># that no match is using.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_hmms</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_idle</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_num_running</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__enter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__exit__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exc_type</span><span class="p">,</span> <span class="n">exc_value</span><span class="p">,</span> <span class="n">traceback</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+
+<div class="viewcode-block" id="MatchingManager.close">
+<a class="viewcode-back" href="../../python-api.html#tsls.MatchingManager.close">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Stop the worker threads and free the Hmms, after the matches that</span>
+<span class="sd">        are running have ended. The manager cannot be used afterwards.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_closed</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_executor</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_executor</span><span class="o">.</span><span class="n">shutdown</span><span class="p">(</span><span class="n">cancel_futures</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_hmms</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_idle</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">total_memory</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">hmm</span><span class="o">.</span><span class="n">total_memory</span> <span class="k">for</span> <span class="n">hmm</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_hmms</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_over_limit</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">memory_limit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">total_memory</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">memory_limit</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_match</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">function</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the value of the function for the item, called with an Hmm</span>
+<span class="sd">        that no other match is using, when the memory limit allows the</span>
+<span class="sd">        match to start.</span>
+<span class="sd">        """</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_condition</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_idle</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">hmm</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_idle</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">hmm</span> <span class="o">=</span> <span class="n">Hmm</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_hmms</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">hmm</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_over_limit</span><span class="p">():</span>
+                <span class="n">hmm</span><span class="o">.</span><span class="n">_release_memory</span><span class="p">()</span>
+                <span class="k">while</span> <span class="bp">self</span><span class="o">.</span><span class="n">_over_limit</span><span class="p">()</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_running</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Over memory limit: match waiting"</span><span class="p">)</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_condition</span><span class="o">.</span><span class="n">wait</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_num_running</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">function</span><span class="p">(</span><span class="n">hmm</span><span class="p">,</span> <span class="n">item</span><span class="p">)</span>
+        <span class="k">finally</span><span class="p">:</span>
+            <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_condition</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_num_running</span> <span class="o">-=</span> <span class="mi">1</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_over_limit</span><span class="p">():</span>
+                    <span class="n">hmm</span><span class="o">.</span><span class="n">_release_memory</span><span class="p">()</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_idle</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">hmm</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_condition</span><span class="o">.</span><span class="n">notify_all</span><span class="p">()</span>
+
+<div class="viewcode-block" id="MatchingManager.run">
+<a class="viewcode-back" href="../../python-api.html#tsls.MatchingManager.run">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">function</span><span class="p">,</span> <span class="n">work</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Run ``function(hmm, item)`` for each item of work, and return an</span>
+<span class="sd">        iterator over the values that it returns, **in the order that the</span>
+<span class="sd">        matches finish**. The function is called in a worker thread with a</span>
+<span class="sd">        :class:`tsls.Hmm`, which it can run any number of times, and must</span>
+<span class="sd">        not use after it returns. To tell the results apart, return the</span>
+<span class="sd">        item or its key with the result.</span>
+
+<span class="sd">        The work is any iterable. It is read in the calling thread, and at</span>
+<span class="sd">        most ``2 * num_threads`` items ahead of the results that have been</span>
+<span class="sd">        consumed, so a generator is consumed as the matches are run.</span>
+
+<span class="sd">        If the function or the work raises an exception, it is raised here</span>
+<span class="sd">        when the matches that are running have ended: their results are</span>
+<span class="sd">        lost, and the matches that have not started are not run. Closing</span>
+<span class="sd">        the iterator early stops the run in the same way. The manager can</span>
+<span class="sd">        be used again afterwards.</span>
+
+<span class="sd">        :param function: The function to call for each item, with an Hmm</span>
+<span class="sd">            and the item.</span>
+<span class="sd">        :param work: An iterable of the items.</span>
+<span class="sd">        :return: An iterator over the values returned by the function.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_closed</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"The MatchingManager is closed"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_executor</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">work</span><span class="p">:</span>
+                <span class="k">yield</span> <span class="bp">self</span><span class="o">.</span><span class="n">_match</span><span class="p">(</span><span class="n">function</span><span class="p">,</span> <span class="n">item</span><span class="p">)</span>
+            <span class="k">return</span>
+        <span class="n">work</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">work</span><span class="p">)</span>
+        <span class="c1"># Each future is put on the queue when its match ends or is</span>
+        <span class="c1"># cancelled.</span>
+        <span class="n">done</span> <span class="o">=</span> <span class="n">queue</span><span class="o">.</span><span class="n">SimpleQueue</span><span class="p">()</span>
+        <span class="n">pending</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="c1"># A match is kept waiting for each thread, so that a thread does</span>
+        <span class="c1"># not wait for the results to be consumed.</span>
+        <span class="n">max_pending</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_threads</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">itertools</span><span class="o">.</span><span class="n">islice</span><span class="p">(</span><span class="n">work</span><span class="p">,</span> <span class="n">max_pending</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">pending</span><span class="p">)):</span>
+                    <span class="n">future</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_executor</span><span class="o">.</span><span class="n">submit</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_match</span><span class="p">,</span> <span class="n">function</span><span class="p">,</span> <span class="n">item</span><span class="p">)</span>
+                    <span class="n">future</span><span class="o">.</span><span class="n">add_done_callback</span><span class="p">(</span><span class="n">done</span><span class="o">.</span><span class="n">put</span><span class="p">)</span>
+                    <span class="n">pending</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">future</span><span class="p">)</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">pending</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="k">break</span>
+                <span class="n">future</span> <span class="o">=</span> <span class="n">done</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
+                <span class="n">pending</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">future</span><span class="p">)</span>
+                <span class="k">yield</span> <span class="n">future</span><span class="o">.</span><span class="n">result</span><span class="p">()</span>
+        <span class="k">finally</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">future</span> <span class="ow">in</span> <span class="n">pending</span><span class="p">:</span>
+                <span class="n">future</span><span class="o">.</span><span class="n">cancel</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">pending</span><span class="p">:</span>
+                <span class="n">done</span><span class="o">.</span><span class="n">get</span><span class="p">()</span></div>
+</div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Tskit Developers
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,928 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Pruning the Viterbi algorithm &#8212; Tsls manual</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=0fc419ee" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'pruning';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="The likelihood model" href="likelihood_model.html" />
+    <link rel="prev" title="Tutorial" href="tutorial.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  <script data-goatcounter="https://tskit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">&#9888; This is an early alpha release which we do not recommend for downstream use.</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">tsls<br/>
+version 0.1.0a2.dev76
+</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Using tsls</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Tutorial</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Pruning the Viterbi algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="likelihood_model.html">The likelihood model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python-api.html">Python API</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Miscellaneous</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CHANGELOG.html">Changelog</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/pruning.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Pruning the Viterbi algorithm</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-tree">The tree</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-model">The model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-viterbi-keeps">What Viterbi keeps</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pruning">Pruning</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-the-result-can-be-trusted">Why the result can be trusted</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-budget-with-switches">A budget with switches</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#matching-in-passes">Matching in passes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-pruning-saves">What pruning saves</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="pruning-the-viterbi-algorithm">
+<span id="sec-pruning"></span><h1>Pruning the Viterbi algorithm<a class="headerlink" href="#pruning-the-viterbi-algorithm" title="Link to this heading">#</a></h1>
+<p>The Viterbi algorithm keeps a value for every node at every site, although
+most nodes are soon far too unlikely to be on the best path. The
+<code class="docutils literal notranslate"><span class="pre">prune_threshold</span></code> of <a class="reference internal" href="python-api.html#tsls.Viterbi.run" title="tsls.Viterbi.run"><code class="xref py py-meth docutils literal notranslate"><span class="pre">tsls.Viterbi.run()</span></code></a> stops it following them. This
+page works through a small example of the kind that
+<a class="reference external" href="https://github.com/tskit-dev/sc2ts">sc2ts</a> matches, to show what the
+threshold does and why the result can still be trusted.
+<a class="reference internal" href="likelihood_model.html#sec-likelihood-model"><span class="std std-ref">The likelihood model</span></a> has the argument in general.</p>
+<section id="the-tree">
+<h2>The tree<a class="headerlink" href="#the-tree" title="Link to this heading">#</a></h2>
+<p>In sc2ts every node of the tree is a sequence, and a new sequence is
+matched against all of them. This tree has seven nodes and eleven sites.
+Node 0 is the reference sequence, and each branch has one or two mutations,
+labelled with their site and new allele:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tskit</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">tsls</span>
+
+<span class="n">tables</span> <span class="o">=</span> <span class="n">tskit</span><span class="o">.</span><span class="n">TableCollection</span><span class="p">(</span><span class="n">sequence_length</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">time</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]:</span>
+    <span class="n">tables</span><span class="o">.</span><span class="n">nodes</span><span class="o">.</span><span class="n">add_row</span><span class="p">(</span><span class="n">flags</span><span class="o">=</span><span class="n">tskit</span><span class="o">.</span><span class="n">NODE_IS_SAMPLE</span><span class="p">,</span> <span class="n">time</span><span class="o">=</span><span class="n">time</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">parent</span><span class="p">,</span> <span class="n">child</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">)]:</span>
+    <span class="n">tables</span><span class="o">.</span><span class="n">edges</span><span class="o">.</span><span class="n">add_row</span><span class="p">(</span><span class="n">left</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="n">parent</span><span class="p">,</span> <span class="n">child</span><span class="o">=</span><span class="n">child</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">position</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">11</span><span class="p">):</span>
+    <span class="n">tables</span><span class="o">.</span><span class="n">sites</span><span class="o">.</span><span class="n">add_row</span><span class="p">(</span><span class="n">position</span><span class="o">=</span><span class="n">position</span><span class="p">,</span> <span class="n">ancestral_state</span><span class="o">=</span><span class="s2">"A"</span><span class="p">)</span>
+<span class="n">mutations</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="mi">1</span><span class="p">:</span> <span class="p">[(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"T"</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="s2">"G"</span><span class="p">)],</span>
+    <span class="mi">2</span><span class="p">:</span> <span class="p">[(</span><span class="mi">2</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">),</span> <span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="s2">"T"</span><span class="p">)],</span>
+    <span class="mi">3</span><span class="p">:</span> <span class="p">[(</span><span class="mi">5</span><span class="p">,</span> <span class="s2">"T"</span><span class="p">)],</span>
+    <span class="mi">4</span><span class="p">:</span> <span class="p">[(</span><span class="mi">6</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">),</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="s2">"G"</span><span class="p">)],</span>
+    <span class="mi">5</span><span class="p">:</span> <span class="p">[(</span><span class="mi">3</span><span class="p">,</span> <span class="s2">"T"</span><span class="p">)],</span>
+    <span class="mi">6</span><span class="p">:</span> <span class="p">[(</span><span class="mi">9</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">)],</span>
+<span class="p">}</span>
+<span class="k">for</span> <span class="n">node</span><span class="p">,</span> <span class="n">node_mutations</span> <span class="ow">in</span> <span class="n">mutations</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="k">for</span> <span class="n">site</span><span class="p">,</span> <span class="n">derived_state</span> <span class="ow">in</span> <span class="n">node_mutations</span><span class="p">:</span>
+        <span class="n">tables</span><span class="o">.</span><span class="n">mutations</span><span class="o">.</span><span class="n">add_row</span><span class="p">(</span><span class="n">site</span><span class="o">=</span><span class="n">site</span><span class="p">,</span> <span class="n">node</span><span class="o">=</span><span class="n">node</span><span class="p">,</span> <span class="n">derived_state</span><span class="o">=</span><span class="n">derived_state</span><span class="p">)</span>
+<span class="n">tables</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+<span class="n">ts</span> <span class="o">=</span> <span class="n">tables</span><span class="o">.</span><span class="n">tree_sequence</span><span class="p">()</span>
+
+<span class="n">labels</span> <span class="o">=</span> <span class="p">{</span><span class="n">m</span><span class="o">.</span><span class="n">id</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">m</span><span class="o">.</span><span class="n">site</span><span class="si">}{</span><span class="n">m</span><span class="o">.</span><span class="n">derived_state</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">ts</span><span class="o">.</span><span class="n">mutations</span><span class="p">()}</span>
+<span class="n">ts</span><span class="o">.</span><span class="n">draw_svg</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="mi">300</span><span class="p">),</span> <span class="n">mutation_labels</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span> <span class="n">y_axis</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/2ed24c2d3f144b4d244788207f592d73ec0ed3cf0c38144299b0a1a587e2fd24.svg" src="_images/2ed24c2d3f144b4d244788207f592d73ec0ed3cf0c38144299b0a1a587e2fd24.svg" />
+</div>
+</div>
+<p>The alleles are the four bases and a deletion. These are the sequences of
+the nodes:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">alleles</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">,</span> <span class="s2">"G"</span><span class="p">,</span> <span class="s2">"T"</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">]</span>
+<span class="n">index</span> <span class="o">=</span> <span class="n">tsls</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span><span class="n">ts</span><span class="p">,</span> <span class="n">alleles</span><span class="o">=</span><span class="n">alleles</span><span class="p">)</span>
+<span class="n">viterbi</span> <span class="o">=</span> <span class="n">tsls</span><span class="o">.</span><span class="n">Viterbi</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
+
+<span class="n">G</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">genotype_matrix</span><span class="p">(</span><span class="n">alleles</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">alleles</span><span class="p">))</span>
+<span class="n">sites</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">ts</span><span class="o">.</span><span class="n">num_sites</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sequence</span><span class="p">(</span><span class="n">h</span><span class="p">):</span>
+    <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">index</span><span class="o">.</span><span class="n">alleles</span><span class="p">[</span><span class="n">sites</span><span class="p">,</span> <span class="n">h</span><span class="p">])</span>
+
+
+<span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">ts</span><span class="o">.</span><span class="n">num_nodes</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">sequence</span><span class="p">(</span><span class="n">G</span><span class="p">[:,</span> <span class="n">node</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0 AAAAAAAAAAA
+1 ATAAGAAAAAA
+2 AACAAAATAAA
+3 ATAAGTAAAAA
+4 ATAAGA-AGAA
+5 AACTAAATAAA
+6 AACAAAATACA
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="the-model">
+<h2>The model<a class="headerlink" href="#the-model" title="Link to this heading">#</a></h2>
+<p>sc2ts chooses its parameters so that a switch between nodes is about as
+likely as <code class="docutils literal notranslate"><span class="pre">k</span></code> mismatches. tsls describes both as odds (see
+<a class="reference internal" href="likelihood_model.html#sec-likelihood-model"><span class="std std-ref">The likelihood model</span></a>): the mismatch odds <code class="docutils literal notranslate"><span class="pre">e</span></code> of a mismatch rather
+than a match at a site, and the switch odds <code class="docutils literal notranslate"><span class="pre">q</span></code> of switching to a given
+node rather than staying. We take <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">3</span></code>, and make a switch slightly more
+likely than three mismatches:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">k</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">mismatch</span> <span class="o">=</span> <span class="mf">0.0125</span>
+<span class="n">e</span> <span class="o">=</span> <span class="n">tsls</span><span class="o">.</span><span class="n">mismatch_odds</span><span class="p">(</span><span class="n">mismatch</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">alleles</span><span class="p">))</span>
+<span class="n">recombination</span> <span class="o">=</span> <span class="n">tsls</span><span class="o">.</span><span class="n">recombination_probability</span><span class="p">(</span><span class="mf">1.1</span> <span class="o">*</span> <span class="n">e</span><span class="o">**</span><span class="n">k</span><span class="p">,</span> <span class="n">ts</span><span class="o">.</span><span class="n">num_nodes</span><span class="p">)</span>
+<span class="n">q</span> <span class="o">=</span> <span class="n">tsls</span><span class="o">.</span><span class="n">switch_odds</span><span class="p">(</span><span class="n">recombination</span><span class="p">,</span> <span class="n">ts</span><span class="o">.</span><span class="n">num_nodes</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Mismatch odds:"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Switch odds:"</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"A switch in mismatches:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">q</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">e</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Mismatch odds: 0.013157894736842106
+Switch odds: 2.505831753899986e-06
+A switch in mismatches: 2.9779921384404555
+</pre></div>
+</div>
+</div>
+</div>
+<p>The number of nodes given to these helpers is that of the model of the
+<a class="reference internal" href="python-api.html#tsls.Viterbi" title="tsls.Viterbi"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.Viterbi</span></code></a>: <code class="docutils literal notranslate"><span class="pre">ts.num_nodes</span></code> for the default, and
+<code class="docutils literal notranslate"><span class="pre">index.num_tree_nodes</span></code> for the others (see <a class="reference internal" href="likelihood_model.html#sec-likelihood-model"><span class="std std-ref">The likelihood model</span></a>).
+In this tree every node is in the tree at every site, so the two are the
+same, and so are the three models.</p>
+<p>So the <strong>cost</strong> of a path is the number of its mismatches, plus <code class="docutils literal notranslate"><span class="pre">k</span></code> for
+each switch, and the best path is the one that costs least:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">cost</span><span class="p">(</span><span class="n">match</span><span class="p">,</span> <span class="n">h</span><span class="p">):</span>
+    <span class="n">num_mismatches</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">matched_haplotype</span> <span class="o">!=</span> <span class="n">h</span><span class="p">)</span>
+    <span class="n">num_switches</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">num_mismatches</span> <span class="o">+</span> <span class="n">k</span> <span class="o">*</span> <span class="n">num_switches</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="what-viterbi-keeps">
+<h2>What Viterbi keeps<a class="headerlink" href="#what-viterbi-keeps" title="Link to this heading">#</a></h2>
+<p>Our first sequence is that of node 4, with a new mutation at the last
+site:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">h</span> <span class="o">=</span> <span class="n">G</span><span class="p">[:,</span> <span class="mi">4</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int8</span><span class="p">)</span>
+<span class="n">h</span><span class="p">[</span><span class="mi">10</span><span class="p">]</span> <span class="o">=</span> <span class="n">alleles</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"G"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sequence</span><span class="p">(</span><span class="n">h</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ATAAGA-AGAG
+</pre></div>
+</div>
+</div>
+</div>
+<p><a class="reference internal" href="python-api.html#tsls.Viterbi.run_matrix" title="tsls.Viterbi.run_matrix"><code class="xref py py-meth docutils literal notranslate"><span class="pre">tsls.Viterbi.run_matrix()</span></code></a> returns the values that Viterbi keeps as
+well as the path, as a <code class="docutils literal notranslate"><span class="pre">(path,</span> <span class="pre">matrix)</span></code> tuple. The value of a node at a site is the likelihood of the
+best path that ends on that node there, as a fraction of the best node’s.
+Dividing its logarithm by the logarithm of <code class="docutils literal notranslate"><span class="pre">e</span></code> turns it into the number of
+mismatches that the node is behind the best node:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">print_behind</span><span class="p">(</span><span class="n">matrix</span><span class="p">):</span>
+    <span class="n">V</span> <span class="o">=</span> <span class="n">matrix</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"site "</span> <span class="o">+</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">node</span><span class="si">:</span><span class="s2">&gt;6</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">ts</span><span class="o">.</span><span class="n">num_nodes</span><span class="p">)))</span>
+    <span class="k">for</span> <span class="n">site</span><span class="p">,</span> <span class="n">values</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">V</span><span class="p">):</span>
+        <span class="n">row</span> <span class="o">=</span> <span class="s2">""</span>
+        <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">values</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">value</span> <span class="o">&lt;</span> <span class="mf">1e-300</span><span class="p">:</span>
+                <span class="n">row</span> <span class="o">+=</span> <span class="s2">"     ·"</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">row</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.0</span><span class="si">:</span><span class="s2">6.1f</span><span class="si">}</span><span class="s2">"</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">site</span><span class="si">:</span><span class="s2">&gt;4</span><span class="si">}</span><span class="s2"> "</span> <span class="o">+</span> <span class="n">row</span><span class="p">)</span>
+
+
+<span class="n">exact</span><span class="p">,</span> <span class="n">exact_matrix</span> <span class="o">=</span> <span class="n">viterbi</span><span class="o">.</span><span class="n">run_matrix</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">recombination</span><span class="p">,</span> <span class="n">mismatch</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Copied from node"</span><span class="p">,</span> <span class="n">exact</span><span class="o">.</span><span class="n">parent</span><span class="p">,</span> <span class="s2">"at a cost of"</span><span class="p">,</span> <span class="n">cost</span><span class="p">(</span><span class="n">exact</span><span class="p">,</span> <span class="n">h</span><span class="p">))</span>
+<span class="n">print_behind</span><span class="p">(</span><span class="n">exact_matrix</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Copied from node [4] at a cost of 1
+site      0     1     2     3     4     5     6
+   0    0.0   0.0   0.0   0.0   0.0   0.0   0.0
+   1    1.0   0.0   1.0   0.0   0.0   1.0   1.0
+   2    1.0   0.0   2.0   0.0   0.0   2.0   2.0
+   3    1.0   0.0   2.0   0.0   0.0   3.0   2.0
+   4    2.0   0.0   3.0   0.0   0.0   4.0   3.0
+   5    2.0   0.0   3.0   1.0   0.0   3.0   3.0
+   6    3.0   1.0   4.0   2.0   0.0   4.0   4.0
+   7    3.0   1.0   4.0   2.0   0.0   4.0   4.0
+   8    4.0   2.0   4.0   3.0   0.0   4.0   4.0
+   9    3.0   2.0   3.0   3.0   0.0   3.0   4.0
+  10    3.0   2.0   3.0   3.0   0.0   3.0   3.0
+</pre></div>
+</div>
+</div>
+</div>
+<p>Read down the column of a node to follow it along the sequence. Node 4 is
+the best node from start to end. Node 1 keeps up until site 6, where node 4
+has a mutation that it does not, and is two behind after site 8. Node 2 is
+one behind after site 1, two after site 2 and three after site 4.</p>
+<p>No node gets further behind than about four. A path can always switch to a
+node from the best node, at the cost of a switch, so that a node is never
+more than a switch (3.0 here) behind before the site, and one more if it
+mismatches there.</p>
+<p>Every one of these values is kept and updated, in case the path through
+that node turns out to be the best in the end. Here, none of them does.</p>
+</section>
+<section id="pruning">
+<h2>Pruning<a class="headerlink" href="#pruning" title="Link to this heading">#</a></h2>
+<p>With a prune threshold, a node whose value falls below the threshold at a
+site is dropped: it is given the smallest value there is, in common with
+all the other dropped nodes. <a class="reference internal" href="python-api.html#tsls.path_threshold" title="tsls.path_threshold"><code class="xref py py-func docutils literal notranslate"><span class="pre">tsls.path_threshold()</span></code></a> gives the
+threshold for a budget of mismatches, which is <code class="docutils literal notranslate"><span class="pre">e</span></code> to the power of the
+budget, less a little to allow for rounding. With a budget of one mismatch:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">threshold</span> <span class="o">=</span> <span class="n">tsls</span><span class="o">.</span><span class="n">path_threshold</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">mismatch</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">alleles</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Threshold:"</span><span class="p">,</span> <span class="n">threshold</span><span class="p">)</span>
+<span class="n">pruned</span><span class="p">,</span> <span class="n">pruned_matrix</span> <span class="o">=</span> <span class="n">viterbi</span><span class="o">.</span><span class="n">run_matrix</span><span class="p">(</span>
+    <span class="n">h</span><span class="p">,</span> <span class="n">recombination</span><span class="p">,</span> <span class="n">mismatch</span><span class="p">,</span> <span class="n">prune_threshold</span><span class="o">=</span><span class="n">threshold</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Copied from node"</span><span class="p">,</span> <span class="n">pruned</span><span class="o">.</span><span class="n">parent</span><span class="p">,</span> <span class="s2">"at a cost of"</span><span class="p">,</span> <span class="n">cost</span><span class="p">(</span><span class="n">pruned</span><span class="p">,</span> <span class="n">h</span><span class="p">))</span>
+<span class="n">print_behind</span><span class="p">(</span><span class="n">pruned_matrix</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Threshold: 0.013157894723684211
+Copied from node [4] at a cost of 1
+site      0     1     2     3     4     5     6
+   0    0.0   0.0   0.0   0.0   0.0   0.0   0.0
+   1    1.0   0.0   1.0   0.0   0.0   1.0   1.0
+   2    1.0   0.0     ·   0.0   0.0     ·     ·
+   3    1.0   0.0     ·   0.0   0.0     ·     ·
+   4      ·   0.0     ·   0.0   0.0     ·     ·
+   5      ·   0.0     ·   1.0   0.0     ·     ·
+   6      ·   1.0     ·     ·   0.0     ·     ·
+   7      ·   1.0     ·     ·   0.0     ·     ·
+   8      ·     ·     ·     ·   0.0     ·     ·
+   9      ·     ·     ·     ·   0.0     ·     ·
+  10      ·     ·     ·     ·   0.0     ·     ·
+</pre></div>
+</div>
+</div>
+</div>
+<p>A dot is a node that was dropped: every node that was two or more behind.
+The path is the same, and Viterbi kept fewer values to find it. (A node
+with the same value as its parent in the tree has no value of its own, so
+both counts are less than the 77 entries of the table.)</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"Values kept, exact:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">exact_matrix</span><span class="o">.</span><span class="n">values</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Values kept, pruned:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">pruned_matrix</span><span class="o">.</span><span class="n">values</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Values kept, exact: 41
+Values kept, pruned: 31
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="why-the-result-can-be-trusted">
+<h2>Why the result can be trusted<a class="headerlink" href="#why-the-result-can-be-trusted" title="Link to this heading">#</a></h2>
+<p>Pruning can lose the best path, if that path goes through a node while the
+node is dropped. The budget says when it cannot.</p>
+<p>Take a path that costs at most <code class="docutils literal notranslate"><span class="pre">b</span></code> in total. At every site, the part of it
+up to that site costs at most <code class="docutils literal notranslate"><span class="pre">b</span></code>, so its last node is at most <code class="docutils literal notranslate"><span class="pre">b</span></code> behind a
+path with no mismatches or switches, and so at most <code class="docutils literal notranslate"><span class="pre">b</span></code> behind the best
+node. With a budget of <code class="docutils literal notranslate"><span class="pre">b</span></code>, that node is never dropped. So:</p>
+<ul class="simple">
+<li><p>if the best path costs at most <code class="docutils literal notranslate"><span class="pre">b</span></code>, pruning with a budget of <code class="docutils literal notranslate"><span class="pre">b</span></code> finds
+it; and</p></li>
+<li><p>if the path that comes back costs at most <code class="docutils literal notranslate"><span class="pre">b</span></code>, it <strong>is</strong> the best path,
+because the best path costs no more than it does.</p></li>
+</ul>
+<p>The second point is a check that needs nothing but the result. Our path
+costs 1 and the budget was 1, so we know that it is the best path without
+running the exact algorithm. A path that comes back costing more than the
+budget might not be the best, and the match has to be run again with a
+larger budget.</p>
+</section>
+<section id="a-budget-with-switches">
+<h2>A budget with switches<a class="headerlink" href="#a-budget-with-switches" title="Link to this heading">#</a></h2>
+<p>A switch costs <code class="docutils literal notranslate"><span class="pre">k</span></code> mismatches, but its odds are <code class="docutils literal notranslate"><span class="pre">q</span></code>, which is not exactly
+<code class="docutils literal notranslate"><span class="pre">e</span></code> to the power of <code class="docutils literal notranslate"><span class="pre">k</span></code>. So the threshold for a cost is the smallest of the
+thresholds of each way to spend it: no switches, one switch and <code class="docutils literal notranslate"><span class="pre">k</span></code> fewer
+mismatches, and so on. This is how sc2ts sets it:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">cost_threshold</span><span class="p">(</span><span class="n">max_cost</span><span class="p">):</span>
+    <span class="n">thresholds</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">num_switches</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="n">num_switches</span> <span class="o">*</span> <span class="n">k</span> <span class="o">&lt;=</span> <span class="n">max_cost</span><span class="p">:</span>
+        <span class="n">thresholds</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">tsls</span><span class="o">.</span><span class="n">path_threshold</span><span class="p">(</span>
+                <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">max_cost</span> <span class="o">-</span> <span class="n">num_switches</span> <span class="o">*</span> <span class="n">k</span><span class="p">),</span>
+                <span class="n">mismatch</span><span class="p">,</span>
+                <span class="nb">len</span><span class="p">(</span><span class="n">alleles</span><span class="p">),</span>
+                <span class="n">num_switches</span><span class="o">=</span><span class="n">num_switches</span><span class="p">,</span>
+                <span class="n">recombination</span><span class="o">=</span><span class="n">recombination</span><span class="p">,</span>
+                <span class="n">num_nodes</span><span class="o">=</span><span class="n">ts</span><span class="o">.</span><span class="n">num_nodes</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">num_switches</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="n">thresholds</span><span class="p">)</span>
+
+
+<span class="k">for</span> <span class="n">max_cost</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">max_cost</span><span class="p">,</span> <span class="n">cost_threshold</span><span class="p">(</span><span class="n">max_cost</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1 0.013157894723684211
+2 0.000173130193732687
+3 2.2780288649037767e-06
+4 2.99740640118918e-08
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="matching-in-passes">
+<h2>Matching in passes<a class="headerlink" href="#matching-in-passes" title="Link to this heading">#</a></h2>
+<p>sc2ts matches in passes, so that a sequence that is a mismatch or two from
+one already in the tree is matched with a small budget, and only the
+others are matched again. The first pass has a budget of 1, and the second
+a budget of 2. A sequence whose match costs more than the budget goes on
+to the next pass. The last pass uses the cost of the match from the second
+pass as its budget: the best path costs no more than that, so the last
+pass always finds it.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">report</span><span class="p">(</span><span class="n">budget</span><span class="p">,</span> <span class="n">match</span><span class="p">,</span> <span class="n">h</span><span class="p">):</span>
+    <span class="c1"># The segments of a match are from right to left</span>
+    <span class="n">nodes</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">parent</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Budget </span><span class="si">{</span><span class="n">budget</span><span class="si">}</span><span class="s2">: copied from </span><span class="si">{</span><span class="n">nodes</span><span class="si">}</span><span class="s2"> at a cost of </span><span class="si">{</span><span class="n">cost</span><span class="p">(</span><span class="n">match</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">match_in_passes</span><span class="p">(</span><span class="n">h</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">budget</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]:</span>
+        <span class="n">threshold</span> <span class="o">=</span> <span class="n">cost_threshold</span><span class="p">(</span><span class="n">budget</span><span class="p">)</span>
+        <span class="n">match</span> <span class="o">=</span> <span class="n">viterbi</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">recombination</span><span class="p">,</span> <span class="n">mismatch</span><span class="p">,</span> <span class="n">prune_threshold</span><span class="o">=</span><span class="n">threshold</span><span class="p">)</span>
+        <span class="n">report</span><span class="p">(</span><span class="n">budget</span><span class="p">,</span> <span class="n">match</span><span class="p">,</span> <span class="n">h</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">cost</span><span class="p">(</span><span class="n">match</span><span class="p">,</span> <span class="n">h</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">budget</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">match</span>
+    <span class="n">budget</span> <span class="o">=</span> <span class="n">cost</span><span class="p">(</span><span class="n">match</span><span class="p">,</span> <span class="n">h</span><span class="p">)</span>
+    <span class="n">threshold</span> <span class="o">=</span> <span class="n">cost_threshold</span><span class="p">(</span><span class="n">budget</span><span class="p">)</span>
+    <span class="n">match</span> <span class="o">=</span> <span class="n">viterbi</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">recombination</span><span class="p">,</span> <span class="n">mismatch</span><span class="p">,</span> <span class="n">prune_threshold</span><span class="o">=</span><span class="n">threshold</span><span class="p">)</span>
+    <span class="n">report</span><span class="p">(</span><span class="n">budget</span><span class="p">,</span> <span class="n">match</span><span class="p">,</span> <span class="n">h</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">match</span>
+
+
+<span class="n">match</span> <span class="o">=</span> <span class="n">match_in_passes</span><span class="p">(</span><span class="n">h</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Budget 1: copied from [4] at a cost of 1
+</pre></div>
+</div>
+</div>
+</div>
+<p>The first sequence is done in one pass. This one is a recombinant: it is
+node 5 up to site 4, and node 4 from site 5:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">recombinant</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">G</span><span class="p">[:</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="n">G</span><span class="p">[</span><span class="mi">5</span><span class="p">:,</span> <span class="mi">4</span><span class="p">]])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int8</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sequence</span><span class="p">(</span><span class="n">recombinant</span><span class="p">))</span>
+<span class="n">match</span> <span class="o">=</span> <span class="n">match_in_passes</span><span class="p">(</span><span class="n">recombinant</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>AACTAA-AGAA
+Budget 1: copied from [5] at a cost of 3
+Budget 2: copied from [5 4] at a cost of 3
+Budget 3: copied from [5 4] at a cost of 3
+</pre></div>
+</div>
+</div>
+</div>
+<p>With a budget of 1, Viterbi drops node 4 at site 2, where it is two behind
+node 5. It also drops every later path that switches to node 4, because a
+switch costs more than the budget. The path it returns stays on node 5 and
+has three mismatches. That costs more than 1, so the path is not known to
+be the best, and here it is not: the path with a switch is slightly more
+likely.</p>
+<p>The second pass returns the path with the switch, but at a cost of 3 it is
+over the budget of 2, so nothing yet says that it is the best. The last
+pass has a budget of 3 and returns a path that costs 3, which settles it.</p>
+</section>
+<section id="what-pruning-saves">
+<h2>What pruning saves<a class="headerlink" href="#what-pruning-saves" title="Link to this heading">#</a></h2>
+<p>Pruning reduces the number of values that Viterbi keeps and updates at
+each site, and so the memory for the traceback:
+<code class="docutils literal notranslate"><span class="pre">match.stats.mean_traceback_size</span></code> is the mean number kept at a site. On a tree
+as small as this one that is of no importance. On a tree of many thousands
+of sequences, most nodes are more than a mismatch or two behind the best
+node at most sites, and a small budget drops them.</p>
+<p>How much time this saves depends on the tree and on the sequences, so
+measure it on your own data. Matching in passes keeps the result exact,
+whatever the budgets are.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="tutorial.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Tutorial</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="likelihood_model.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">The likelihood model</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-tree">The tree</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-model">The model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-viterbi-keeps">What Viterbi keeps</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pruning">Pruning</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-the-result-can-be-trusted">Why the result can be trusted</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-budget-with-switches">A budget with switches</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#matching-in-passes">Matching in passes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-pruning-saves">What pruning saves</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Tskit Developers
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

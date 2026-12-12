@@ -1,0 +1,1247 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Python API &#8212; Tsls manual</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=0fc419ee" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'python-api';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Development" href="development.html" />
+    <link rel="prev" title="The likelihood model" href="likelihood_model.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  <script data-goatcounter="https://tskit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">&#9888; This is an early alpha release which we do not recommend for downstream use.</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">tsls<br/>
+version 0.1.0a1
+</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Using tsls</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="likelihood_model.html">The likelihood model</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Python API</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Miscellaneous</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CHANGELOG.html">Changelog</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/python-api.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Python API</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#matching">Matching</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.Index"><code class="docutils literal notranslate"><span class="pre">Index</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.Hmm"><code class="docutils literal notranslate"><span class="pre">Hmm</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.Hmm.viterbi"><code class="docutils literal notranslate"><span class="pre">Hmm.viterbi()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.Hmm.viterbi_matrix"><code class="docutils literal notranslate"><span class="pre">Hmm.viterbi_matrix()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.Hmm.forward_matrix"><code class="docutils literal notranslate"><span class="pre">Hmm.forward_matrix()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.Hmm.backward_matrix"><code class="docutils literal notranslate"><span class="pre">Hmm.backward_matrix()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.ViterbiMatch"><code class="docutils literal notranslate"><span class="pre">ViterbiMatch</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.MatchingManager"><code class="docutils literal notranslate"><span class="pre">MatchingManager</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.MatchingManager.close"><code class="docutils literal notranslate"><span class="pre">MatchingManager.close()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.MatchingManager.run"><code class="docutils literal notranslate"><span class="pre">MatchingManager.run()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.MISSING_DATA"><code class="docutils literal notranslate"><span class="pre">MISSING_DATA</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compressed-matrices">Compressed matrices</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.CompressedMatrix"><code class="docutils literal notranslate"><span class="pre">CompressedMatrix</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.CompressedMatrix.dump"><code class="docutils literal notranslate"><span class="pre">CompressedMatrix.dump()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.CompressedMatrix.log_likelihood"><code class="docutils literal notranslate"><span class="pre">CompressedMatrix.log_likelihood</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.CompressedMatrix.get_site"><code class="docutils literal notranslate"><span class="pre">CompressedMatrix.get_site()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.CompressedMatrix.decode"><code class="docutils literal notranslate"><span class="pre">CompressedMatrix.decode()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.load_compressed_matrix"><code class="docutils literal notranslate"><span class="pre">load_compressed_matrix()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recombination-probabilities">Recombination probabilities</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.recombination_probabilities"><code class="docutils literal notranslate"><span class="pre">recombination_probabilities()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.read_genetic_map"><code class="docutils literal notranslate"><span class="pre">read_genetic_map()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-likelihood-model">The likelihood model</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.switch_odds"><code class="docutils literal notranslate"><span class="pre">switch_odds()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.recombination_probability"><code class="docutils literal notranslate"><span class="pre">recombination_probability()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.mismatch_odds"><code class="docutils literal notranslate"><span class="pre">mismatch_odds()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.mismatch_probability"><code class="docutils literal notranslate"><span class="pre">mismatch_probability()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.path_threshold"><code class="docutils literal notranslate"><span class="pre">path_threshold()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.lossless_threshold"><code class="docutils literal notranslate"><span class="pre">lossless_threshold()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.THRESHOLD_TOLERANCE"><code class="docutils literal notranslate"><span class="pre">THRESHOLD_TOLERANCE</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exceptions">Exceptions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.MatchImpossible"><code class="docutils literal notranslate"><span class="pre">MatchImpossible</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.LibraryError"><code class="docutils literal notranslate"><span class="pre">LibraryError</span></code></a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="python-api">
+<span id="sec-python-api"></span><h1>Python API<a class="headerlink" href="#python-api" title="Link to this heading">#</a></h1>
+<section id="matching">
+<h2>Matching<a class="headerlink" href="#matching" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="tsls.Index">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tsls.</span></span><span class="sig-name descname"><span class="pre">Index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ts</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alleles</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tsls/matching.html#Index"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tsls.Index" title="Link to this definition">#</a></dt>
+<dd><p>The read-only data that the HMM needs from a tskit tree sequence: a copy
+of the tree sequence in the form the HMM reads, with its alleles encoded
+as integers. An Index does not change after it is built, so it can be
+shared between HMMs, including HMMs in different threads, and is then
+only built once.</p>
+<p>By default the alleles are numbered at each site as tskit does: the
+ancestral state is 0 and derived states are numbered from 1 in order of
+their first appearance at the site. This default gives every site at
+least two allele indices.</p>
+<p>Otherwise, <code class="docutils literal notranslate"><span class="pre">alleles</span></code> gives the alleles, and every state is its index
+in the list of alleles of its site. It is either:</p>
+<ul class="simple">
+<li><p>one list of alleles (strings) for every site; or</p></li>
+<li><p>a list of alleles for each site, as a sequence of sequences or a 2D
+array with one row for each site. Trailing empty strings in a row are
+padding.</p></li>
+</ul>
+<p>The number of alleles at a site is then the length of its list, and a
+haplotype can have any of them at the site, whether or not they are in
+the tree sequence there. Every ancestral and derived state must be in
+its site’s list, the alleles of a site must be unique, and a site can
+have at most 127 alleles.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ts</strong> (<a class="reference external" href="https://tskit.dev/tskit/docs/stable/python-api.html#tskit.TreeSequence" title="(in Project name not set)"><em>tskit.TreeSequence</em></a>) – The tree sequence.</p></li>
+<li><p><strong>alleles</strong> – The alleles, as described above. The default is to
+number the alleles at each site as tskit does.</p></li>
+</ul>
+</dd>
+</dl>
+<p>The attributes of an Index are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ts</span></code>: the <a class="reference external" href="https://tskit.dev/tskit/docs/stable/python-api.html#tskit.TreeSequence" title="(in Project name not set)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tskit.TreeSequence</span></code></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">alleles</span></code>: the <code class="docutils literal notranslate"><span class="pre">alleles</span></code> argument.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">num_nodes</span></code>: the number of nodes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">num_sites</span></code>: the number of sites.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">num_alleles</span></code>: an array of the number of alleles at each site,
+which sets the emission probabilities (see
+<a class="reference internal" href="#tsls.mismatch_odds" title="tsls.mismatch_odds"><code class="xref py py-func docutils literal notranslate"><span class="pre">tsls.mismatch_odds()</span></code></a>).</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tsls.Hmm">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tsls.</span></span><span class="sig-name descname"><span class="pre">Hmm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ts</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alleles</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sparse</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index_min_sites</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">count_distinct</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extended_checks</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tsls/matching.html#Hmm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tsls.Hmm" title="Link to this definition">#</a></dt>
+<dd><p>The Li and Stephens HMM for matching haplotypes against a tree sequence,
+with the Viterbi, forward and backward algorithms.</p>
+<p>Each run takes an int8 haplotype array with one entry per site. Each
+entry is an allele index or <a class="reference internal" href="#tsls.MISSING_DATA" title="tsls.MISSING_DATA"><code class="xref py py-data docutils literal notranslate"><span class="pre">tsls.MISSING_DATA</span></code></a>. Recombination and
+mismatch can each be a scalar or an array with one entry per site. Mismatch
+gives the probability of each particular alternative allele.</p>
+<p>Thresholds apply to one run. After normalisation, <code class="docutils literal notranslate"><span class="pre">likelihood_threshold</span></code>
+floors small values (default: the smallest positive normal float64).
+In Viterbi, <code class="docutils literal notranslate"><span class="pre">prune_threshold</span></code> sets values below this fraction of the
+best to the floor. The experimental <code class="docutils literal notranslate"><span class="pre">relative_prune_threshold</span></code> applies
+the same cutoff relative to the site maximum in all three algorithms.
+Both pruning thresholds default to zero. See <a class="reference internal" href="likelihood_model.html#sec-likelihood-model"><span class="std std-ref">The likelihood model</span></a>
+for the effect on results.</p>
+<p>Reuse an Hmm across runs in one thread. For concurrent runs, share a
+<a class="reference internal" href="#tsls.Index" title="tsls.Index"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.Index</span></code></a> and create one Hmm per thread, or use
+<a class="reference internal" href="#tsls.MatchingManager" title="tsls.MatchingManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.MatchingManager</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ts</strong> – The tree sequence to match against: a
+<a class="reference external" href="https://tskit.dev/tskit/docs/stable/python-api.html#tskit.TreeSequence" title="(in Project name not set)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tskit.TreeSequence</span></code></a>, or a <a class="reference internal" href="#tsls.Index" title="tsls.Index"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.Index</span></code></a> to share one
+between HMMs.</p></li>
+<li><p><strong>alleles</strong> – The alleles, as in <a class="reference internal" href="#tsls.Index" title="tsls.Index"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.Index</span></code></a>. This can only
+be given with a <a class="reference external" href="https://tskit.dev/tskit/docs/stable/python-api.html#tskit.TreeSequence" title="(in Project name not set)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tskit.TreeSequence</span></code></a>.</p></li>
+<li><p><strong>sparse</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – <em>For tuning and tests; may change.</em> If False,
+Viterbi processes every site in full.</p></li>
+<li><p><strong>index_min_sites</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – <em>For tuning and tests; may change.</em> Viterbi
+processes sites sparsely in trees with at least this many sites
+left. The default is 16.</p></li>
+<li><p><strong>count_distinct</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – <em>For tuning and tests; may change.</em> Record
+the mean number of distinct values per site in Viterbi, in
+<code class="docutils literal notranslate"><span class="pre">mean_num_distinct_values</span></code>.</p></li>
+<li><p><strong>extended_checks</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – <em>For tests.</em> Check the internal state as
+the algorithms run, which is slow.</p></li>
+</ul>
+</dd>
+</dl>
+<p>The attributes of an Hmm are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ts</span></code>: the <a class="reference external" href="https://tskit.dev/tskit/docs/stable/python-api.html#tskit.TreeSequence" title="(in Project name not set)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tskit.TreeSequence</span></code></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">index</span></code>: the <a class="reference internal" href="#tsls.Index" title="tsls.Index"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.Index</span></code></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">total_memory</span></code>: the memory held for the Viterbi traceback, in bytes.
+This grows to what the largest run needed, and is kept for the runs
+after it. The rest of the working memory is not counted: it is in
+proportion to the number of nodes, and does not change.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mean_traceback_size</span></code>: the number of nodes with a value of their
+own at a site in the last Viterbi run, averaged over all the sites of
+the tree sequence.</p></li>
+</ul>
+<dl class="py method">
+<dt class="sig sig-object py" id="tsls.Hmm.viterbi">
+<span class="sig-name descname"><span class="pre">viterbi</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recombination</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mismatch</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">likelihood_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prune_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relative_prune_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tsls/matching.html#Hmm.viterbi"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tsls.Hmm.viterbi" title="Link to this definition">#</a></dt>
+<dd><p>Run the Viterbi algorithm on a haplotype over the sites
+<code class="docutils literal notranslate"><span class="pre">[start,</span> <span class="pre">end)</span></code>, and return the copying path and the haplotype it
+gives. Among equally likely paths, which one is returned is not
+specified, and can change between versions of tsls.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>h</strong> – The haplotype.</p></li>
+<li><p><strong>recombination</strong> – The recombination probability at each site.</p></li>
+<li><p><strong>mismatch</strong> – The probability of each alternative allele at each site.</p></li>
+<li><p><strong>start</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – The first site to match.</p></li>
+<li><p><strong>end</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – One past the last site to match. The default is the
+number of sites.</p></li>
+<li><p><strong>likelihood_threshold</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – See <a class="reference internal" href="#tsls.Hmm" title="tsls.Hmm"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.Hmm</span></code></a>.</p></li>
+<li><p><strong>prune_threshold</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – See <a class="reference internal" href="#tsls.Hmm" title="tsls.Hmm"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.Hmm</span></code></a>.</p></li>
+<li><p><strong>relative_prune_threshold</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – See <a class="reference internal" href="#tsls.Hmm" title="tsls.Hmm"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.Hmm</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The <a class="reference internal" href="#tsls.ViterbiMatch" title="tsls.ViterbiMatch"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.ViterbiMatch</span></code></a>.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#tsls.MatchImpossible" title="tsls.MatchImpossible"><strong>tsls.MatchImpossible</strong></a> – If no path has a likelihood above zero.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tsls.Hmm.viterbi_matrix">
+<span class="sig-name descname"><span class="pre">viterbi_matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recombination</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mismatch</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">likelihood_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prune_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relative_prune_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tsls/matching.html#Hmm.viterbi_matrix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tsls.Hmm.viterbi_matrix" title="Link to this definition">#</a></dt>
+<dd><p>Run the Viterbi algorithm as <a class="reference internal" href="#tsls.Hmm.viterbi" title="tsls.Hmm.viterbi"><code class="xref py py-meth docutils literal notranslate"><span class="pre">viterbi()</span></code></a> does, and also return
+the values stored in the traceback.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>h</strong> – The haplotype.</p></li>
+<li><p><strong>recombination</strong> – The recombination probability at each site.</p></li>
+<li><p><strong>mismatch</strong> – The probability of each alternative allele at each site.</p></li>
+<li><p><strong>start</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – The first site to match.</p></li>
+<li><p><strong>end</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – One past the last site to match. The default is the
+number of sites.</p></li>
+<li><p><strong>likelihood_threshold</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – See <a class="reference internal" href="#tsls.Hmm" title="tsls.Hmm"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.Hmm</span></code></a>.</p></li>
+<li><p><strong>prune_threshold</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – See <a class="reference internal" href="#tsls.Hmm" title="tsls.Hmm"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.Hmm</span></code></a>.</p></li>
+<li><p><strong>relative_prune_threshold</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – See <a class="reference internal" href="#tsls.Hmm" title="tsls.Hmm"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.Hmm</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The <a class="reference internal" href="#tsls.ViterbiMatch" title="tsls.ViterbiMatch"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.ViterbiMatch</span></code></a>, whose <code class="docutils literal notranslate"><span class="pre">matrix</span></code> is the
+<a class="reference internal" href="#tsls.CompressedMatrix" title="tsls.CompressedMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.CompressedMatrix</span></code></a> of the values stored in the
+traceback.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#tsls.MatchImpossible" title="tsls.MatchImpossible"><strong>tsls.MatchImpossible</strong></a> – If no path has a likelihood above zero.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tsls.Hmm.forward_matrix">
+<span class="sig-name descname"><span class="pre">forward_matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recombination</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mismatch</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">likelihood_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relative_prune_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tsls/matching.html#Hmm.forward_matrix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tsls.Hmm.forward_matrix" title="Link to this definition">#</a></dt>
+<dd><p>Run the forward algorithm on a haplotype.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>h</strong> – The haplotype.</p></li>
+<li><p><strong>recombination</strong> – The recombination probability at each site.</p></li>
+<li><p><strong>mismatch</strong> – The probability of each alternative allele at each site.</p></li>
+<li><p><strong>likelihood_threshold</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – See <a class="reference internal" href="#tsls.Hmm" title="tsls.Hmm"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.Hmm</span></code></a>.</p></li>
+<li><p><strong>relative_prune_threshold</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – See <a class="reference internal" href="#tsls.Hmm" title="tsls.Hmm"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.Hmm</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The <a class="reference internal" href="#tsls.CompressedMatrix" title="tsls.CompressedMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.CompressedMatrix</span></code></a> of forward
+values, scaled at each site.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#tsls.MatchImpossible" title="tsls.MatchImpossible"><strong>tsls.MatchImpossible</strong></a> – If the haplotype has a likelihood of zero.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tsls.Hmm.backward_matrix">
+<span class="sig-name descname"><span class="pre">backward_matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recombination</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mismatch</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalisation_factor</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">likelihood_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relative_prune_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tsls/matching.html#Hmm.backward_matrix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tsls.Hmm.backward_matrix" title="Link to this definition">#</a></dt>
+<dd><p>Run the backward algorithm on a haplotype, scaled by the
+normalisation factors of its forward matrix. Their elementwise product gives the
+node posteriors when flooring and pruning do not affect the values.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>h</strong> – The haplotype.</p></li>
+<li><p><strong>recombination</strong> – The recombination probability at each site.</p></li>
+<li><p><strong>mismatch</strong> – The probability of each alternative allele at each site.</p></li>
+<li><p><strong>normalisation_factor</strong> – The <code class="docutils literal notranslate"><span class="pre">normalisation_factor</span></code> array of
+the <a class="reference internal" href="#tsls.CompressedMatrix" title="tsls.CompressedMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.CompressedMatrix</span></code></a> that <a class="reference internal" href="#tsls.Hmm.forward_matrix" title="tsls.Hmm.forward_matrix"><code class="xref py py-meth docutils literal notranslate"><span class="pre">forward_matrix()</span></code></a>
+returned for the haplotype, with the same parameters.</p></li>
+<li><p><strong>likelihood_threshold</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – See <a class="reference internal" href="#tsls.Hmm" title="tsls.Hmm"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.Hmm</span></code></a>.</p></li>
+<li><p><strong>relative_prune_threshold</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – See <a class="reference internal" href="#tsls.Hmm" title="tsls.Hmm"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.Hmm</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The <a class="reference internal" href="#tsls.CompressedMatrix" title="tsls.CompressedMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.CompressedMatrix</span></code></a> of backward
+probabilities.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tsls.ViterbiMatch">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tsls.</span></span><span class="sig-name descname"><span class="pre">ViterbiMatch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">left</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">right</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">matched_haplotype</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">matrix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mean_traceback_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mean_num_values</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_num_values</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mean_num_updated</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mean_delta_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_sparse_sites</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mean_num_distinct_values</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tsls/matching.html#ViterbiMatch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tsls.ViterbiMatch" title="Link to this definition">#</a></dt>
+<dd><p>The result of the Viterbi algorithm on a haplotype, as
+<a class="reference internal" href="#tsls.Hmm.viterbi" title="tsls.Hmm.viterbi"><code class="xref py py-meth docutils literal notranslate"><span class="pre">tsls.Hmm.viterbi()</span></code></a> and <a class="reference internal" href="#tsls.Hmm.viterbi_matrix" title="tsls.Hmm.viterbi_matrix"><code class="xref py py-meth docutils literal notranslate"><span class="pre">tsls.Hmm.viterbi_matrix()</span></code></a> return it:
+the copying path, the haplotype it gives, and statistics of the run.</p>
+<p>The path covers <code class="docutils literal notranslate"><span class="pre">[x,</span> <span class="pre">y)</span></code>, where x is the position of site <code class="docutils literal notranslate"><span class="pre">start</span></code>
+(0 if <code class="docutils literal notranslate"><span class="pre">start</span></code> is 0) and y is the position of site <code class="docutils literal notranslate"><span class="pre">end</span></code> (the
+sequence length if <code class="docutils literal notranslate"><span class="pre">end</span></code> is the number of sites). Each breakpoint is
+the position of the first site copied from the next segment.</p>
+<p>The attributes of a ViterbiMatch are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">left</span></code>, <code class="docutils literal notranslate"><span class="pre">right</span></code>, <code class="docutils literal notranslate"><span class="pre">parent</span></code>: arrays with one value for each
+segment of the path, <strong>from right to left</strong> along the sequence:
+<code class="docutils literal notranslate"><span class="pre">parent</span></code> is copied over <code class="docutils literal notranslate"><span class="pre">[left,</span> <span class="pre">right)</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">matched_haplotype</span></code>: the haplotype of the path, with
+<a class="reference internal" href="#tsls.MISSING_DATA" title="tsls.MISSING_DATA"><code class="xref py py-data docutils literal notranslate"><span class="pre">tsls.MISSING_DATA</span></code></a> at the sites outside <code class="docutils literal notranslate"><span class="pre">[start,</span> <span class="pre">end)</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">start</span></code>, <code class="docutils literal notranslate"><span class="pre">end</span></code>: the sites matched, <code class="docutils literal notranslate"><span class="pre">[start,</span> <span class="pre">end)</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">matrix</span></code>: from <a class="reference internal" href="#tsls.Hmm.viterbi_matrix" title="tsls.Hmm.viterbi_matrix"><code class="xref py py-meth docutils literal notranslate"><span class="pre">tsls.Hmm.viterbi_matrix()</span></code></a>, the
+<a class="reference internal" href="#tsls.CompressedMatrix" title="tsls.CompressedMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.CompressedMatrix</span></code></a> of the values stored in the traceback.
+Otherwise None.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mean_traceback_size</span></code>: the number of nodes with a value of their
+own at a site, averaged over all the sites of the tree sequence.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tsls.MatchingManager">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tsls.</span></span><span class="sig-name descname"><span class="pre">MatchingManager</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_threads</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">memory_limit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tsls/matching.html#MatchingManager"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tsls.MatchingManager" title="Link to this definition">#</a></dt>
+<dd><p>Runs matches against a <a class="reference internal" href="#tsls.Index" title="tsls.Index"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.Index</span></code></a> in worker threads. Each
+match is given a <a class="reference internal" href="#tsls.Hmm" title="tsls.Hmm"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.Hmm</span></code></a> that no other match is using. The
+Hmms are kept between matches, so that their working memory is
+allocated once, and the traceback memory that they hold can be limited.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">run_match</span><span class="p">(</span><span class="n">hmm</span><span class="p">,</span> <span class="n">h</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">hmm</span><span class="o">.</span><span class="n">viterbi</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">recombination</span><span class="p">,</span> <span class="n">mismatch</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="n">tsls</span><span class="o">.</span><span class="n">MatchingManager</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">num_threads</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span> <span class="k">as</span> <span class="n">manager</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">match</span> <span class="ow">in</span> <span class="n">manager</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">run_match</span><span class="p">,</span> <span class="n">haplotypes</span><span class="p">):</span>
+        <span class="o">...</span>
+</pre></div>
+</div>
+<p>The manager is a context manager, which calls <a class="reference internal" href="#tsls.MatchingManager.close" title="tsls.MatchingManager.close"><code class="xref py py-meth docutils literal notranslate"><span class="pre">close()</span></code></a> at the end
+of the <code class="docutils literal notranslate"><span class="pre">with</span></code> block to stop the threads and free the Hmms.</p>
+<p>With a <code class="docutils literal notranslate"><span class="pre">memory_limit</span></code>, a match is not started while the Hmms hold
+more than the limit in total and another match is running, and an Hmm
+frees its traceback memory when it ends or is about to start a match
+over the limit. Below the limit, nothing is freed. The limit holds back
+new matches, and not the ones that are running, so the total can go
+over it while they finish. A match always starts when no other is
+running, so one match can take more than the limit, and a limit that is
+too small runs the matches one at a time. The limit applies to the
+<code class="docutils literal notranslate"><span class="pre">total_memory</span></code> of each <a class="reference internal" href="#tsls.Hmm" title="tsls.Hmm"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.Hmm</span></code></a>, which is not available on
+Windows: there, any limit runs the matches one at a time.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>index</strong> (<a class="reference internal" href="#tsls.Index" title="tsls.Index"><em>tsls.Index</em></a>) – The index of the tree sequence to match
+against.</p></li>
+<li><p><strong>num_threads</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – The number of worker threads. The default is 0,
+which runs the matches in the calling thread.</p></li>
+<li><p><strong>memory_limit</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – The limit on the traceback memory of the Hmms,
+in bytes. The default is no limit.</p></li>
+</ul>
+</dd>
+</dl>
+<p>The attributes of a MatchingManager are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">index</span></code>: the <a class="reference internal" href="#tsls.Index" title="tsls.Index"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.Index</span></code></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">num_threads</span></code>: the number of worker threads.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">memory_limit</span></code>: the memory limit, or None.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">total_memory</span></code>: the sum of the <code class="docutils literal notranslate"><span class="pre">total_memory</span></code> of its Hmms.</p></li>
+</ul>
+<dl class="py method">
+<dt class="sig sig-object py" id="tsls.MatchingManager.close">
+<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/tsls/matching.html#MatchingManager.close"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tsls.MatchingManager.close" title="Link to this definition">#</a></dt>
+<dd><p>Stop the worker threads and free the Hmms, after the matches that
+are running have ended. The manager cannot be used afterwards.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tsls.MatchingManager.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">function</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">work</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tsls/matching.html#MatchingManager.run"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tsls.MatchingManager.run" title="Link to this definition">#</a></dt>
+<dd><p>Run <code class="docutils literal notranslate"><span class="pre">function(hmm,</span> <span class="pre">item)</span></code> for each item of work, and return an
+iterator over the values that it returns, <strong>in the order that the
+matches finish</strong>. The function is called in a worker thread with a
+<a class="reference internal" href="#tsls.Hmm" title="tsls.Hmm"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.Hmm</span></code></a>, which it can run any number of times, and must
+not use after it returns. To tell the results apart, return the
+item or its key with the result.</p>
+<p>The work is any iterable. It is read in the calling thread, and at
+most <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">num_threads</span></code> items ahead of the results that have been
+consumed, so a generator is consumed as the matches are run.</p>
+<p>If the function or the work raises an exception, it is raised here
+when the matches that are running have ended: their results are
+lost, and the matches that have not started are not run. Closing
+the iterator early stops the run in the same way. The manager can
+be used again afterwards.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>function</strong> – The function to call for each item, with an Hmm
+and the item.</p></li>
+<li><p><strong>work</strong> – An iterable of the items.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>An iterator over the values returned by the function.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="tsls.MISSING_DATA">
+<span class="sig-prename descclassname"><span class="pre">tsls.</span></span><span class="sig-name descname"><span class="pre">MISSING_DATA</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">-1</span></em><a class="headerlink" href="#tsls.MISSING_DATA" title="Link to this definition">#</a></dt>
+<dd><p>The value of missing data in a haplotype.</p>
+</dd></dl>
+
+</section>
+<section id="compressed-matrices">
+<h2>Compressed matrices<a class="headerlink" href="#compressed-matrices" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="tsls.CompressedMatrix">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tsls.</span></span><span class="sig-name descname"><span class="pre">CompressedMatrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalisation_factor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offsets</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nodes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">values</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flags</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tsls/matching.html#CompressedMatrix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tsls.CompressedMatrix" title="Link to this definition">#</a></dt>
+<dd><p>The values computed by the Viterbi, forward or backward algorithm:
+<a class="reference internal" href="#tsls.Hmm.forward_matrix" title="tsls.Hmm.forward_matrix"><code class="xref py py-meth docutils literal notranslate"><span class="pre">tsls.Hmm.forward_matrix()</span></code></a> and <a class="reference internal" href="#tsls.Hmm.backward_matrix" title="tsls.Hmm.backward_matrix"><code class="xref py py-meth docutils literal notranslate"><span class="pre">tsls.Hmm.backward_matrix()</span></code></a>
+return one, and <a class="reference internal" href="#tsls.Hmm.viterbi_matrix" title="tsls.Hmm.viterbi_matrix"><code class="xref py py-meth docutils literal notranslate"><span class="pre">tsls.Hmm.viterbi_matrix()</span></code></a> returns one as the
+<code class="docutils literal notranslate"><span class="pre">matrix</span></code> of its <a class="reference internal" href="#tsls.ViterbiMatch" title="tsls.ViterbiMatch"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.ViterbiMatch</span></code></a>. At each site it stores a
+list of (node, value) pairs, and the value of a node in the tree is the
+value of its nearest ancestor (including itself) in this list.</p>
+<p>Viterbi values are scaled by the best score at each matched site.</p>
+<p>The attributes of a CompressedMatrix are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ts</span></code>: the <a class="reference external" href="https://tskit.dev/tskit/docs/stable/python-api.html#tskit.TreeSequence" title="(in Project name not set)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tskit.TreeSequence</span></code></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">normalisation_factor</span></code>: an array of the normalisation factor of
+each site.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">offsets</span></code>: an array with one more value than there are sites. The
+pairs of site j are <code class="docutils literal notranslate"><span class="pre">offsets[j]</span></code> to <code class="docutils literal notranslate"><span class="pre">offsets[j</span> <span class="pre">+</span> <span class="pre">1]</span></code> of <code class="docutils literal notranslate"><span class="pre">nodes</span></code>
+and <code class="docutils literal notranslate"><span class="pre">values</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nodes</span></code>, <code class="docutils literal notranslate"><span class="pre">values</span></code>: arrays of the node and the value of each pair.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">flags</span></code>: for Viterbi, an array that is 1 for each pair whose node
+uses the recombination transition at the site. For forward and backward it is None.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">num_sites</span></code>: the number of sites.</p></li>
+</ul>
+<dl class="py method">
+<dt class="sig sig-object py" id="tsls.CompressedMatrix.dump">
+<span class="sig-name descname"><span class="pre">dump</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tsls/matching.html#CompressedMatrix.dump"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tsls.CompressedMatrix.dump" title="Link to this definition">#</a></dt>
+<dd><p>Save the matrix to a <code class="docutils literal notranslate"><span class="pre">.npz</span></code> file, which
+<a class="reference internal" href="#tsls.load_compressed_matrix" title="tsls.load_compressed_matrix"><code class="xref py py-func docutils literal notranslate"><span class="pre">tsls.load_compressed_matrix()</span></code></a> loads given the same tree
+sequence. The contents of the file are experimental, and files may
+not be readable by later versions of tsls.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> – The path of the file.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="tsls.CompressedMatrix.log_likelihood">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">log_likelihood</span></span><a class="headerlink" href="#tsls.CompressedMatrix.log_likelihood" title="Link to this definition">#</a></dt>
+<dd><p>Sum of the logs of the site normalisation factors. For a forward
+matrix, see <a class="reference internal" href="likelihood_model.html#sec-likelihood-model"><span class="std std-ref">The likelihood model</span></a> for its interpretation.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tsls.CompressedMatrix.get_site">
+<span class="sig-name descname"><span class="pre">get_site</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">site</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tsls/matching.html#CompressedMatrix.get_site"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tsls.CompressedMatrix.get_site" title="Link to this definition">#</a></dt>
+<dd><p>Return the pairs stored for a site.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>site</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – The site.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The <code class="docutils literal notranslate"><span class="pre">(nodes,</span> <span class="pre">values)</span></code> tuple of arrays.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tsls.CompressedMatrix.decode">
+<span class="sig-name descname"><span class="pre">decode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nodes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tsls/matching.html#CompressedMatrix.decode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tsls.CompressedMatrix.decode" title="Link to this definition">#</a></dt>
+<dd><p>Return the values of the selected nodes at every site as a dense array.</p>
+<p>For a windowed Viterbi run, use <a class="reference internal" href="#tsls.CompressedMatrix.get_site" title="tsls.CompressedMatrix.get_site"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_site()</span></code></a> within the window.
+Decoding requires stored values at every site with active nodes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>nodes</strong> – The nodes. The default is every node.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>An array with a row for each site and a column for each
+of the nodes. Nodes that are not in the tree at a site have the
+value 0.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tsls.load_compressed_matrix">
+<span class="sig-prename descclassname"><span class="pre">tsls.</span></span><span class="sig-name descname"><span class="pre">load_compressed_matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ts</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tsls/matching.html#load_compressed_matrix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tsls.load_compressed_matrix" title="Link to this definition">#</a></dt>
+<dd><p>Load a matrix that <a class="reference internal" href="#tsls.CompressedMatrix.dump" title="tsls.CompressedMatrix.dump"><code class="xref py py-meth docutils literal notranslate"><span class="pre">tsls.CompressedMatrix.dump()</span></code></a> saved.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> – The path of the file.</p></li>
+<li><p><strong>ts</strong> (<a class="reference external" href="https://tskit.dev/tskit/docs/stable/python-api.html#tskit.TreeSequence" title="(in Project name not set)"><em>tskit.TreeSequence</em></a>) – The tree sequence the matrix was computed
+on.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The <a class="reference internal" href="#tsls.CompressedMatrix" title="tsls.CompressedMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.CompressedMatrix</span></code></a>.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If node count or site positions differ.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="recombination-probabilities">
+<h2>Recombination probabilities<a class="headerlink" href="#recombination-probabilities" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="tsls.recombination_probabilities">
+<span class="sig-prename descclassname"><span class="pre">tsls.</span></span><span class="sig-name descname"><span class="pre">recombination_probabilities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">recombination_rate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">positions</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tsls/model.html#recombination_probabilities"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tsls.recombination_probabilities" title="Link to this definition">#</a></dt>
+<dd><p>Return the probability of recombination between each site and the
+previous one, given either a constant rate per unit of sequence length or
+a HapMap genetic map (see <a class="reference internal" href="#tsls.read_genetic_map" title="tsls.read_genetic_map"><code class="xref py py-func docutils literal notranslate"><span class="pre">tsls.read_genetic_map()</span></code></a>). The genetic
+distance d (Morgans) between adjacent sites is converted to the
+probability of an odd number of crossovers using Haldane’s map function,
+(1 - exp(-2d)) / 2. The first site has probability 0.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>recombination_rate</strong> – The recombination rate per unit of sequence
+length, or the path of a genetic map.</p></li>
+<li><p><strong>positions</strong> – An array of the position of each site.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>An array of the recombination probability at each site, for
+the <code class="docutils literal notranslate"><span class="pre">recombination</span></code> of <a class="reference internal" href="#tsls.Hmm" title="tsls.Hmm"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.Hmm</span></code></a>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tsls.read_genetic_map">
+<span class="sig-prename descclassname"><span class="pre">tsls.</span></span><span class="sig-name descname"><span class="pre">read_genetic_map</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">positions</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tsls/model.html#read_genetic_map"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tsls.read_genetic_map" title="Link to this definition">#</a></dt>
+<dd><p>Read a HapMap-format genetic map and return the genetic position (in
+Morgans) of each of the specified physical positions.</p>
+<p>The file has a single header line and whitespace-separated columns:
+chromosome, position (bp), rate (cM/Mb) and cumulative map position (cM).
+Only the position and map columns are used. Genetic positions are linearly
+interpolated between map entries, with an implicit entry of 0 cM at
+position 0. Beyond the last entry the recombination rate is zero.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> – The path of the genetic map.</p></li>
+<li><p><strong>positions</strong> – An array of physical positions.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>An array of the genetic position of each one, in Morgans.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="the-likelihood-model">
+<span id="sec-python-api-model"></span><h2>The likelihood model<a class="headerlink" href="#the-likelihood-model" title="Link to this heading">#</a></h2>
+<p>See <a class="reference internal" href="likelihood_model.html#sec-likelihood-model"><span class="std std-ref">The likelihood model</span></a> for the model and pruning assumptions.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="tsls.switch_odds">
+<span class="sig-prename descclassname"><span class="pre">tsls.</span></span><span class="sig-name descname"><span class="pre">switch_odds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">recombination</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_nodes</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tsls/model.html#switch_odds"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tsls.switch_odds" title="Link to this definition">#</a></dt>
+<dd><p>Return the switch odds q of a recombination probability r, the odds of
+switching to a given node rather than staying on a node:
+q = (r / n) / (1 - r + r / n), with n = num_nodes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>recombination</strong> – The recombination probability, or an array of
+them.</p></li>
+<li><p><strong>num_nodes</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – The number of nodes in the tree sequence.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The switch odds, of the same shape as <code class="docutils literal notranslate"><span class="pre">recombination</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tsls.recombination_probability">
+<span class="sig-prename descclassname"><span class="pre">tsls.</span></span><span class="sig-name descname"><span class="pre">recombination_probability</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">switch_odds</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_nodes</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tsls/model.html#recombination_probability"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tsls.recombination_probability" title="Link to this definition">#</a></dt>
+<dd><p>Return the recombination probability r that gives the switch odds q,
+the inverse of <a class="reference internal" href="#tsls.switch_odds" title="tsls.switch_odds"><code class="xref py py-func docutils literal notranslate"><span class="pre">tsls.switch_odds()</span></code></a>: r = q n / (1 - q + q n), with
+n = num_nodes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>switch_odds</strong> – The switch odds, or an array of them. They must be
+between 0 and 1.</p></li>
+<li><p><strong>num_nodes</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – The number of nodes in the tree sequence.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The recombination probability, of the same shape as
+<code class="docutils literal notranslate"><span class="pre">switch_odds</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tsls.mismatch_odds">
+<span class="sig-prename descclassname"><span class="pre">tsls.</span></span><span class="sig-name descname"><span class="pre">mismatch_odds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mismatch</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_alleles</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tsls/model.html#mismatch_odds"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tsls.mismatch_odds" title="Link to this definition">#</a></dt>
+<dd><p>Return the mismatch odds e of a mismatch probability mu, the odds of
+mismatching rather than matching: e = mu / (1 - (A - 1) mu), where
+A = num_alleles.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mismatch</strong> – The mismatch probability, or an array of them.</p></li>
+<li><p><strong>num_alleles</strong> – The number of alleles, or an array of them.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The mismatch odds.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tsls.mismatch_probability">
+<span class="sig-prename descclassname"><span class="pre">tsls.</span></span><span class="sig-name descname"><span class="pre">mismatch_probability</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mismatch_odds</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_alleles</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tsls/model.html#mismatch_probability"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tsls.mismatch_probability" title="Link to this definition">#</a></dt>
+<dd><p>Return the mismatch probability mu that gives the mismatch odds e with
+A = num_alleles alleles, the inverse of <a class="reference internal" href="#tsls.mismatch_odds" title="tsls.mismatch_odds"><code class="xref py py-func docutils literal notranslate"><span class="pre">tsls.mismatch_odds()</span></code></a>:
+mu = e / (1 + (A - 1) e).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mismatch_odds</strong> – The mismatch odds, or an array of them. They must
+not be negative.</p></li>
+<li><p><strong>num_alleles</strong> – The number of alleles, or an array of them.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The mismatch probability.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tsls.path_threshold">
+<span class="sig-prename descclassname"><span class="pre">tsls.</span></span><span class="sig-name descname"><span class="pre">path_threshold</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_mismatches</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mismatch</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_alleles</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_switches</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recombination</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_nodes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-09</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tsls/model.html#path_threshold"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tsls.path_threshold" title="Link to this definition">#</a></dt>
+<dd><p>Compute a Viterbi prune threshold for a mismatch and switch budget.
+For constant rates this is the mismatch odds raised to num_mismatches
+times the switch odds raised to num_switches, reduced by tolerance.
+With site-specific rates the smallest odds are used for each budget.
+See <a class="reference internal" href="likelihood_model.html#sec-likelihood-model"><span class="std std-ref">The likelihood model</span></a> for the conditions on this bound.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>num_mismatches</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – The largest number of mismatches of an
+optimal path.</p></li>
+<li><p><strong>mismatch</strong> – The mismatch probability, or an array of them for each
+site.</p></li>
+<li><p><strong>num_alleles</strong> – The number of alleles, or an array of them for each
+site.</p></li>
+<li><p><strong>num_switches</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – The largest number of switches of an optimal
+path.</p></li>
+<li><p><strong>recombination</strong> – The recombination probability, or an array of
+them for each site. Needed if <code class="docutils literal notranslate"><span class="pre">num_switches</span></code> is not 0.</p></li>
+<li><p><strong>num_nodes</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – The number of nodes in the tree sequence. Needed
+if <code class="docutils literal notranslate"><span class="pre">num_switches</span></code> is not 0.</p></li>
+<li><p><strong>tolerance</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – The relative amount to reduce the threshold by.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The threshold, for the <code class="docutils literal notranslate"><span class="pre">prune_threshold</span></code> of
+<a class="reference internal" href="#tsls.Hmm" title="tsls.Hmm"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.Hmm</span></code></a>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tsls.lossless_threshold">
+<span class="sig-prename descclassname"><span class="pre">tsls.</span></span><span class="sig-name descname"><span class="pre">lossless_threshold</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">recombination</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_nodes</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-09</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tsls/model.html#lossless_threshold"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tsls.lossless_threshold" title="Link to this definition">#</a></dt>
+<dd><p>Return the smallest switch odds times (1 - tolerance). A node below
+the next site’s switch odds cannot improve on recombination at that
+next step. Pruning can change the stored value at the current site.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>recombination</strong> – The recombination probability, or an array of
+them for each site.</p></li>
+<li><p><strong>num_nodes</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – The number of nodes in the tree sequence.</p></li>
+<li><p><strong>tolerance</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – The relative amount to reduce the threshold by.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The threshold, for the <code class="docutils literal notranslate"><span class="pre">prune_threshold</span></code> of
+<a class="reference internal" href="#tsls.Hmm" title="tsls.Hmm"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.Hmm</span></code></a>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="tsls.THRESHOLD_TOLERANCE">
+<span class="sig-prename descclassname"><span class="pre">tsls.</span></span><span class="sig-name descname"><span class="pre">THRESHOLD_TOLERANCE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1e-9</span></em><a class="headerlink" href="#tsls.THRESHOLD_TOLERANCE" title="Link to this definition">#</a></dt>
+<dd><p>Default relative reduction applied by the pruning threshold helpers.</p>
+</dd></dl>
+
+</section>
+<section id="exceptions">
+<h2>Exceptions<a class="headerlink" href="#exceptions" title="Link to this heading">#</a></h2>
+<dl class="py exception">
+<dt class="sig sig-object py" id="tsls.MatchImpossible">
+<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tsls.</span></span><span class="sig-name descname"><span class="pre">MatchImpossible</span></span><a class="headerlink" href="#tsls.MatchImpossible" title="Link to this definition">#</a></dt>
+<dd><p>No path through the tree sequence has a likelihood above zero for the
+haplotype, with the recombination and mismatch probabilities given.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="tsls.LibraryError">
+<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">tsls.</span></span><span class="sig-name descname"><span class="pre">LibraryError</span></span><a class="headerlink" href="#tsls.LibraryError" title="Link to this definition">#</a></dt>
+<dd><p>An error in the tsls or tskit C library.</p>
+</dd></dl>
+
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="likelihood_model.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">The likelihood model</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="development.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Development</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#matching">Matching</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.Index"><code class="docutils literal notranslate"><span class="pre">Index</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.Hmm"><code class="docutils literal notranslate"><span class="pre">Hmm</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.Hmm.viterbi"><code class="docutils literal notranslate"><span class="pre">Hmm.viterbi()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.Hmm.viterbi_matrix"><code class="docutils literal notranslate"><span class="pre">Hmm.viterbi_matrix()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.Hmm.forward_matrix"><code class="docutils literal notranslate"><span class="pre">Hmm.forward_matrix()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.Hmm.backward_matrix"><code class="docutils literal notranslate"><span class="pre">Hmm.backward_matrix()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.ViterbiMatch"><code class="docutils literal notranslate"><span class="pre">ViterbiMatch</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.MatchingManager"><code class="docutils literal notranslate"><span class="pre">MatchingManager</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.MatchingManager.close"><code class="docutils literal notranslate"><span class="pre">MatchingManager.close()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.MatchingManager.run"><code class="docutils literal notranslate"><span class="pre">MatchingManager.run()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.MISSING_DATA"><code class="docutils literal notranslate"><span class="pre">MISSING_DATA</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compressed-matrices">Compressed matrices</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.CompressedMatrix"><code class="docutils literal notranslate"><span class="pre">CompressedMatrix</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.CompressedMatrix.dump"><code class="docutils literal notranslate"><span class="pre">CompressedMatrix.dump()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.CompressedMatrix.log_likelihood"><code class="docutils literal notranslate"><span class="pre">CompressedMatrix.log_likelihood</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.CompressedMatrix.get_site"><code class="docutils literal notranslate"><span class="pre">CompressedMatrix.get_site()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.CompressedMatrix.decode"><code class="docutils literal notranslate"><span class="pre">CompressedMatrix.decode()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.load_compressed_matrix"><code class="docutils literal notranslate"><span class="pre">load_compressed_matrix()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recombination-probabilities">Recombination probabilities</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.recombination_probabilities"><code class="docutils literal notranslate"><span class="pre">recombination_probabilities()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.read_genetic_map"><code class="docutils literal notranslate"><span class="pre">read_genetic_map()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-likelihood-model">The likelihood model</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.switch_odds"><code class="docutils literal notranslate"><span class="pre">switch_odds()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.recombination_probability"><code class="docutils literal notranslate"><span class="pre">recombination_probability()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.mismatch_odds"><code class="docutils literal notranslate"><span class="pre">mismatch_odds()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.mismatch_probability"><code class="docutils literal notranslate"><span class="pre">mismatch_probability()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.path_threshold"><code class="docutils literal notranslate"><span class="pre">path_threshold()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.lossless_threshold"><code class="docutils literal notranslate"><span class="pre">lossless_threshold()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.THRESHOLD_TOLERANCE"><code class="docutils literal notranslate"><span class="pre">THRESHOLD_TOLERANCE</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exceptions">Exceptions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.MatchImpossible"><code class="docutils literal notranslate"><span class="pre">MatchImpossible</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tsls.LibraryError"><code class="docutils literal notranslate"><span class="pre">LibraryError</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Tskit Developers
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
