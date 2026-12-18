@@ -1,0 +1,1057 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>The likelihood model &#8212; Tsls manual</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=0fc419ee" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'likelihood_model';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Python API" href="python-api.html" />
+    <link rel="prev" title="Pruning the Viterbi algorithm" href="pruning.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  <script data-goatcounter="https://tskit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">&#9888; This is an early alpha release which we do not recommend for downstream use.</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">tsls<br/>
+version 0.1.0a3.dev39
+</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Using tsls</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pruning.html">Pruning the Viterbi algorithm</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">The likelihood model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python-api.html">Python API</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Miscellaneous</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CHANGELOG.html">Changelog</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/likelihood_model.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>The likelihood model</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#copying-paths">Copying paths</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-the-models-are-related">How the models are related</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alleles-and-missing-observations">Alleles and missing observations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interpreting-results">Interpreting results</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#viterbi-pruning">Viterbi pruning</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tied-viterbi-nodes">Tied Viterbi nodes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#posterior-path-sampling">Posterior path sampling</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpreting-switches-in-a-draw">Interpreting switches in a draw</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cost-of-a-draw">Cost of a draw</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#haploid-log-likelihoods">Haploid log likelihoods</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#diploid-copying">Diploid copying</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-rank-controls">What rank controls</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#storage-and-computation">Storage and computation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#forward-checkpoints-and-memory-use">Forward checkpoints and memory use</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#subtree-updates">Subtree updates</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#when-is-a-merge-accurate">When is a merge accurate?</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="the-likelihood-model">
+<span id="sec-likelihood-model"></span><h1>The likelihood model<a class="headerlink" href="#the-likelihood-model" title="Link to this heading">#</a></h1>
+<p>Let <span class="math notranslate nohighlight">\(n\)</span> be the total number of nodes in the tree sequence. At site <span class="math notranslate nohighlight">\(j\)</span> the
+available copying states <span class="math notranslate nohighlight">\(S_j\)</span> are the nodes with a parent or at least one
+child in the local tree, and <span class="math notranslate nohighlight">\(n_j=|S_j|\)</span> is their number, which is
+<code class="docutils literal notranslate"><span class="pre">num_tree_nodes</span></code> of the <a class="reference internal" href="python-api.html#tsls.Index" title="tsls.Index"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.Index</span></code></a>.</p>
+<section id="copying-paths">
+<h2>Copying paths<a class="headerlink" href="#copying-paths" title="Link to this heading">#</a></h2>
+<p>Let <span class="math notranslate nohighlight">\(r_j\)</span> be the recombination probability on entering site <span class="math notranslate nohighlight">\(j\)</span>, and let
+<span class="math notranslate nohighlight">\(I_j(u,v)=1\)</span> if <span class="math notranslate nohighlight">\(u=v\)</span> and that node is present in every tree between the
+two sites, including both endpoint trees. Otherwise it is zero. Returning
+to the same node after a gap in its presence requires a recombination.</p>
+<p>There are three models, which differ in the nodes that a recombination
+chooses among, and in what becomes of a node that leaves the tree. The
+<code class="docutils literal notranslate"><span class="pre">model</span></code> of each algorithm’s class (<a class="reference internal" href="python-api.html#tsls.Viterbi" title="tsls.Viterbi"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.Viterbi</span></code></a>,
+<a class="reference internal" href="python-api.html#tsls.PathSampler" title="tsls.PathSampler"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.PathSampler</span></code></a>, <a class="reference internal" href="python-api.html#tsls.Forward" title="tsls.Forward"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.Forward</span></code></a>, <a class="reference internal" href="python-api.html#tsls.Backward" title="tsls.Backward"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.Backward</span></code></a>,
+<a class="reference internal" href="python-api.html#tsls.AlleleProbabilities" title="tsls.AlleleProbabilities"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.AlleleProbabilities</span></code></a> and <a class="reference internal" href="python-api.html#tsls.Diploid" title="tsls.Diploid"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.Diploid</span></code></a>) and of a
+<a class="reference internal" href="python-api.html#tsls.ViterbiManager" title="tsls.ViterbiManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.ViterbiManager</span></code></a> chooses one. For <span class="math notranslate nohighlight">\(u\)</span> at the previous site
+and <span class="math notranslate nohighlight">\(v\in S_j\)</span>, the transition weight <span class="math notranslate nohighlight">\(T_j(u,v)\)</span> is:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">model</span></code></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(u\)</span> in every tree between the sites</p></th>
+<th class="head"><p>otherwise</p></th>
+<th class="head"><p>start</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;all_nodes&quot;</span></code> (the default)</p></td>
+<td><p><span class="math notranslate nohighlight">\(r_j/n + (1-r_j) I_j(u,v)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(r_j/n\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1/n\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;tree_nodes&quot;</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(r_j/n_j + (1-r_j) I_j(u,v)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(r_j/n_j\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1/n_0\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;conserving&quot;</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(r_j/n_j + (1-r_j) I_j(u,v)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1/n_j\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1/n_0\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Forward starts with the weight in the last column on each node in <span class="math notranslate nohighlight">\(S_0\)</span>
+and applies the first site’s transition.</p>
+<p><strong><code class="docutils literal notranslate"><span class="pre">all_nodes</span></code>.</strong> A recombination chooses uniformly among all <span class="math notranslate nohighlight">\(n\)</span> nodes of
+the tree sequence. Probability assigned to the nodes that are not in
+<span class="math notranslate nohighlight">\(S_j\)</span> is lost, so that <span class="math notranslate nohighlight">\(r_j n_j/n\)</span> is the probability of a recombination
+onto a node that can be copied. Before the first emission, each node of
+<span class="math notranslate nohighlight">\(S_0\)</span> has weight <span class="math notranslate nohighlight">\((1-r_0+r_0 n_0/n)/n\)</span>. The result at a site depends on
+the number of nodes in the whole tree sequence, including those in no
+tree at all.</p>
+<p><strong><code class="docutils literal notranslate"><span class="pre">tree_nodes</span></code>.</strong> A recombination chooses uniformly among the <span class="math notranslate nohighlight">\(n_j\)</span> nodes
+in the tree at the site, so that <span class="math notranslate nohighlight">\(r_j\)</span> is the probability of a
+recombination, and the model at a site depends only on the trees around
+it. A node that leaves the tree before site <span class="math notranslate nohighlight">\(j\)</span> keeps the part <span class="math notranslate nohighlight">\(r_j\)</span> of
+its probability, and the rest is lost.</p>
+<p><strong><code class="docutils literal notranslate"><span class="pre">conserving</span></code>.</strong> As <code class="docutils literal notranslate"><span class="pre">tree_nodes</span></code>, except that a node that is not in
+every tree between two sites recombines for certain: all of its
+probability goes to the nodes of <span class="math notranslate nohighlight">\(S_j\)</span>, in equal parts. Nothing is lost,
+provided that every site has a node to copy (<span class="math notranslate nohighlight">\(n_j&gt;0\)</span>): each row of <span class="math notranslate nohighlight">\(T_j\)</span>
+then sums to one, so this is a hidden Markov model in the usual sense, and
+the likelihoods of all haplotypes sum to one. A site in a tree with no
+nodes has nowhere for the probability to go. No haplotype can be copied
+across it in any model, and a run over it raises
+<a class="reference internal" href="python-api.html#tsls.MatchImpossible" title="tsls.MatchImpossible"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.MatchImpossible</span></code></a>.</p>
+<section id="how-the-models-are-related">
+<h3>How the models are related<a class="headerlink" href="#how-the-models-are-related" title="Link to this heading">#</a></h3>
+<p>Divide a row of <span class="math notranslate nohighlight">\(T_j\)</span> by <span class="math notranslate nohighlight">\(1-r_j\)</span>. What is left depends on the rate and on
+the number of nodes only through the ratio <span class="math notranslate nohighlight">\(r_j/(N(1-r_j))\)</span>, where <span class="math notranslate nohighlight">\(N\)</span> is
+<span class="math notranslate nohighlight">\(n\)</span> or <span class="math notranslate nohighlight">\(n_j\)</span>. So <code class="docutils literal notranslate"><span class="pre">all_nodes</span></code> with rates <span class="math notranslate nohighlight">\(r_j\)</span> and <code class="docutils literal notranslate"><span class="pre">tree_nodes</span></code> with rates
+<span class="math notranslate nohighlight">\(r'_j\)</span> give every path the same weight, up to a factor that is the same
+for all paths, when</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{r_j}{n(1-r_j)} = \frac{r'_j}{n_j(1-r'_j)} .
+\]</div>
+<p>A certain recombination is certain in both: <span class="math notranslate nohighlight">\(r'_j=1\)</span> when <span class="math notranslate nohighlight">\(r_j=1\)</span>. The
+Viterbi paths and the copying probabilities are then the same. A row of
+<span class="math notranslate nohighlight">\(T_j\)</span> in <code class="docutils literal notranslate"><span class="pre">all_nodes</span></code> is that in <code class="docutils literal notranslate"><span class="pre">tree_nodes</span></code> times <span class="math notranslate nohighlight">\(1-r_j+r_jn_j/n\)</span>,
+which is <span class="math notranslate nohighlight">\((1-r_j)/(1-r'_j)\)</span> when <span class="math notranslate nohighlight">\(r_j&lt;1\)</span> and <span class="math notranslate nohighlight">\(n_j/n\)</span> when <span class="math notranslate nohighlight">\(r_j=1\)</span>, and
+the start is smaller by <span class="math notranslate nohighlight">\(n_0/n\)</span>. So the log likelihood in <code class="docutils literal notranslate"><span class="pre">all_nodes</span></code> is
+that in <code class="docutils literal notranslate"><span class="pre">tree_nodes</span></code> plus
+<span class="math notranslate nohighlight">\(\sum_j\log(1-r_j+r_jn_j/n) + \log(n_0/n)\)</span>. In terms of the helpers
+below,</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">r_tree</span> <span class="o">=</span> <span class="n">tsls</span><span class="o">.</span><span class="n">recombination_probability</span><span class="p">(</span>
+    <span class="n">tsls</span><span class="o">.</span><span class="n">switch_odds</span><span class="p">(</span><span class="n">r_all</span><span class="p">,</span> <span class="n">ts</span><span class="o">.</span><span class="n">num_nodes</span><span class="p">),</span> <span class="n">index</span><span class="o">.</span><span class="n">num_tree_nodes</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>With one rate for every site, the two models differ in practice where the
+number of nodes in the tree changes: in <code class="docutils literal notranslate"><span class="pre">tree_nodes</span></code> a switch costs less
+in a tree with fewer nodes.</p>
+<p><code class="docutils literal notranslate"><span class="pre">conserving</span></code> is not a change of rates. It differs from <code class="docutils literal notranslate"><span class="pre">tree_nodes</span></code> only
+where a node leaves the tree, and there a switch out of that node is more
+likely by the factor <span class="math notranslate nohighlight">\(1/r_j\)</span>. Viterbi paths therefore copy a node up to
+the end of its span more often. When no node leaves the tree, as in a
+tree sequence in which every node of every tree spans the whole sequence,
+the two models are the same.</p>
+</section>
+</section>
+<section id="alleles-and-missing-observations">
+<h2>Alleles and missing observations<a class="headerlink" href="#alleles-and-missing-observations" title="Link to this heading">#</a></h2>
+<p>At site <span class="math notranslate nohighlight">\(j\)</span> with <span class="math notranslate nohighlight">\(A_j\)</span> alleles, the copied node emits its own allele with
+probability <span class="math notranslate nohighlight">\(m_j=1-(A_j-1)\mu_j\)</span> and each other allele with probability
+<span class="math notranslate nohighlight">\(\mu_j\)</span>. Choose probabilities so that <span class="math notranslate nohighlight">\(0\le r_j,\mu_j\le1\)</span> and
+<span class="math notranslate nohighlight">\((A_j-1)\mu_j\le1\)</span>. An explicit allele list sets <span class="math notranslate nohighlight">\(A_j\)</span> to its length.
+By default tsls counts distinct ancestral and derived states at the site,
+with a minimum of two.</p>
+<p>For a missing query allele, every node receives the match weight <span class="math notranslate nohighlight">\(m_j\)</span>.
+When positive, this factor cancels from relative path weights and
+contributes <span class="math notranslate nohighlight">\(\log m_j\)</span> to the log likelihood compared with omitting the
+emission at that site.</p>
+</section>
+<section id="interpreting-results">
+<h2>Interpreting results<a class="headerlink" href="#interpreting-results" title="Link to this heading">#</a></h2>
+<p>A path’s weight is the product of its initial weight at the first site,
+its emission weights, and its transitions between sites. The initial
+weight of a node of <span class="math notranslate nohighlight">\(S_0\)</span> is the value that forward gives it before the
+first emission: <span class="math notranslate nohighlight">\((1-r_0+r_0n_0/n)/n\)</span> in <code class="docutils literal notranslate"><span class="pre">all_nodes</span></code>, and <span class="math notranslate nohighlight">\(1/n_0\)</span> in the
+other models. Viterbi selects a maximum-weight path. The initial weight is
+common to all starting nodes and does not affect this choice.</p>
+<p>The log likelihood of the matrix of <a class="reference internal" href="python-api.html#tsls.Viterbi.run_matrix" title="tsls.Viterbi.run_matrix"><code class="xref py py-meth docutils literal notranslate"><span class="pre">tsls.Viterbi.run_matrix()</span></code></a> is
+the log of the weight of that path. In <code class="docutils literal notranslate"><span class="pre">conserving</span></code> this is the log
+probability of copying that path and observing the haplotype. It is never
+more than the log likelihood of forward, which sums the weights of all
+the paths. For a run over a window of the sites, the first site is the
+first of the window.</p>
+<p>Two positions of a breakpoint of the path are as likely as each other when
+the weights of the two paths are equal. The paths differ in one emission
+and one switch, and tsls compares minus the logs of those two terms for
+each path. It takes them to be equal when they differ by at most
+<span class="math notranslate nohighlight">\(10^{-12}\)</span>, or by that fraction of the smaller of them if it is more than
+one. Weights that should be equal are products of different terms when
+the rates differ between the sites, and are then equal only up to
+rounding. This is the test behind <code class="docutils literal notranslate"><span class="pre">left_min</span></code> and <code class="docutils literal notranslate"><span class="pre">left_max</span></code> of a
+<a class="reference internal" href="python-api.html#tsls.Path" title="tsls.Path"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.Path</span></code></a>.</p>
+<p>Forward sums the path weights. Its log likelihood is the sum of the logs
+of its per-site normalisation factors. For a fully observed haplotype in
+<code class="docutils literal notranslate"><span class="pre">all_nodes</span></code> or <code class="docutils literal notranslate"><span class="pre">tree_nodes</span></code>, this is the log probability of observing the
+haplotype <strong>and</strong> surviving through the last site. In <code class="docutils literal notranslate"><span class="pre">conserving</span></code>
+nothing is lost, and it is the log probability of the haplotype. Backward
+uses the factors from the same forward run. The elementwise product of
+the decoded matrices gives the copying probabilities conditional on the
+observations and, where it applies, survival.</p>
+<p>After the values at a site are normalised, a value below the smallest
+positive normal double is set to it, so that no value underflows to zero.
+These identities describe the recursions before this flooring, which only
+changes values that small.</p>
+</section>
+<section id="viterbi-pruning">
+<h2>Viterbi pruning<a class="headerlink" href="#viterbi-pruning" title="Link to this heading">#</a></h2>
+<p>Relative to continuous copying, a transition requiring recombination has
+weight <span class="math notranslate nohighlight">\(q_j=(r_j/N)/(1-r_j+r_j/N)\)</span>, where <span class="math notranslate nohighlight">\(N\)</span> is <span class="math notranslate nohighlight">\(n\)</span> in <code class="docutils literal notranslate"><span class="pre">all_nodes</span></code> and
+<span class="math notranslate nohighlight">\(n_j\)</span> in the other models. Relative to a match with <span class="math notranslate nohighlight">\(m_j&gt;0\)</span>, a
+mismatch has weight <span class="math notranslate nohighlight">\(e_j=\mu_j/m_j\)</span>. <a class="reference internal" href="python-api.html#tsls.path_threshold" title="tsls.path_threshold"><code class="xref py py-func docutils literal notranslate"><span class="pre">tsls.path_threshold()</span></code></a> uses
+these ratios to choose a prune threshold for a given budget of mismatches
+and switches. Count a return after a gap as a switch. <a class="reference internal" href="pruning.html#sec-pruning"><span class="std std-ref">Pruning the Viterbi algorithm</span></a>
+works through an example.</p>
+<p>Give <a class="reference internal" href="python-api.html#tsls.switch_odds" title="tsls.switch_odds"><code class="xref py py-func docutils literal notranslate"><span class="pre">tsls.switch_odds()</span></code></a>, <a class="reference internal" href="python-api.html#tsls.recombination_probability" title="tsls.recombination_probability"><code class="xref py py-func docutils literal notranslate"><span class="pre">tsls.recombination_probability()</span></code></a> and
+<a class="reference internal" href="python-api.html#tsls.path_threshold" title="tsls.path_threshold"><code class="xref py py-func docutils literal notranslate"><span class="pre">tsls.path_threshold()</span></code></a> the number of nodes of the model:
+<code class="docutils literal notranslate"><span class="pre">ts.num_nodes</span></code> for <code class="docutils literal notranslate"><span class="pre">all_nodes</span></code>, and <code class="docutils literal notranslate"><span class="pre">index.num_tree_nodes</span></code>, which has a
+number for each site, for the others. In <code class="docutils literal notranslate"><span class="pre">conserving</span></code>, a switch out of a
+node that has left the tree has the weight <span class="math notranslate nohighlight">\((1/n_j)/(1-r_j+r_j/n_j)\)</span>,
+which is at least <span class="math notranslate nohighlight">\(q_j\)</span> and at most one. Count it as a switch: the bound
+below then holds as it stands.</p>
+<p>When all ratios are at most one, a path’s product of ratios can only
+decrease as it extends. The product of the <span class="math notranslate nohighlight">\(k\)</span> smallest mismatch ratios
+and the <span class="math notranslate nohighlight">\(s\)</span> smallest switch ratios thus bounds every prefix of a path
+with at most <span class="math notranslate nohighlight">\(k\)</span> mismatches and <span class="math notranslate nohighlight">\(s\)</span> switches from below. Normalising by
+the best prefix can only increase that relative weight. If an optimal
+path meets the budget, pruning values strictly below this bound preserves
+an optimum in exact arithmetic, provided flooring does not alter the
+competing path weights. The helper reduces the bound by a relative
+tolerance for rounding.</p>
+</section>
+<section id="tied-viterbi-nodes">
+<span id="sec-viterbi-ties"></span><h2>Tied Viterbi nodes<a class="headerlink" href="#tied-viterbi-nodes" title="Link to this heading">#</a></h2>
+<p>By default, Viterbi returns a deterministic optimal path. Pass an integer
+<code class="docutils literal notranslate"><span class="pre">seed</span></code> to <a class="reference internal" href="python-api.html#tsls.Viterbi.run" title="tsls.Viterbi.run"><code class="xref py py-meth docutils literal notranslate"><span class="pre">tsls.Viterbi.run()</span></code></a> or <a class="reference internal" href="python-api.html#tsls.Viterbi.run_matrix" title="tsls.Viterbi.run_matrix"><code class="xref py py-meth docutils literal notranslate"><span class="pre">tsls.Viterbi.run_matrix()</span></code></a> to
+sample among ties. Let <span class="math notranslate nohighlight">\(V_j(u)\)</span> be the best prefix weight ending at copying
+node <span class="math notranslate nohighlight">\(u\)</span> at site <span class="math notranslate nohighlight">\(j\)</span> in the matched window. With pruning enabled, traceback
+uses the scores retained by that run.</p>
+<ol class="arabic simple">
+<li><p>At the last site, draw uniformly from the present nodes with maximum
+<span class="math notranslate nohighlight">\(V_j(u)\)</span>. This draw also matters for a path with a single segment.</p></li>
+<li><p>Given the chosen node <span class="math notranslate nohighlight">\(v\)</span> at site <span class="math notranslate nohighlight">\(j\)</span>, draw uniformly from the nodes <span class="math notranslate nohighlight">\(u\)</span>
+present at <span class="math notranslate nohighlight">\(j-1\)</span> that maximize <span class="math notranslate nohighlight">\(V_{j-1}(u) T_j(u,v)\)</span>, using the
+transition weights in the table above.</p></li>
+</ol>
+<p>Every eligible node ID counts once, including internal nodes and leaves
+that inherit their score from an ancestor. For example, if a three-node
+clade and one node elsewhere all tie, each of the four nodes has
+probability <span class="math notranslate nohighlight">\(1/4\)</span>. If staying and switching tie, the current node counts
+once. Copying the same node across a gap in its presence still requires a
+switch, with the forced-switch weight in <code class="docutils literal notranslate"><span class="pre">conserving</span></code>.</p>
+<p>Traceback tests for exact equality of the computed floating-point log
+costs at both the endpoint and each predecessor draw. Mathematically
+equal weights reached through different calculations can round to
+different costs. Local uniform draws can give complete optimal paths
+different probabilities, because the number of tied predecessors can
+depend on the endpoint. The breakpoint ranges describe the sampled path.</p>
+<p>Each call starts a SplitMix64 generator from the supplied unsigned 64-bit
+seed. Rejection sampling gives every eligible node the same chance,
+regardless of the order in which traceback visits the candidates.
+Repeating a call with the same version, method, inputs, settings and seed
+reproduces the path. Changing methods, <code class="docutils literal notranslate"><span class="pre">sparse_min_sites</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">prune_threshold</span></code> can change the path for that seed.</p>
+</section>
+<section id="posterior-path-sampling">
+<span id="sec-posterior-paths"></span><h2>Posterior path sampling<a class="headerlink" href="#posterior-path-sampling" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="python-api.html#tsls.PathSampler.run" title="tsls.PathSampler.run"><code class="xref py py-meth docutils literal notranslate"><span class="pre">tsls.PathSampler.run()</span></code></a> draws each path with probability equal to its
+weight divided by the sum of all path weights in the window. This conditions
+on the observed haplotype and, in <code class="docutils literal notranslate"><span class="pre">all_nodes</span></code> and <code class="docutils literal notranslate"><span class="pre">tree_nodes</span></code>, on survival
+through the window. At the last site it draws a node in proportion to its
+forward weight. Given node <span class="math notranslate nohighlight">\(v\)</span> at site <span class="math notranslate nohighlight">\(j\)</span>, the probability of
+copying <span class="math notranslate nohighlight">\(u\)</span> at the previous site is proportional to <span class="math notranslate nohighlight">\(F_{j-1}(u) T_j(u,v)\)</span>.
+Each node counts separately, including nodes that inherit a forward value.
+At a missing site the matched allele is the allele of the drawn node.</p>
+<p>All three models use the transition weights in the table above. In
+<code class="docutils literal notranslate"><span class="pre">conserving</span></code>, nodes that have left the tree contribute their full forward
+weight to recombination, even when the recombination rate is zero.
+A recombination onto the same node continues its segment if the node
+was present throughout. Copying it again across a gap starts a new segment.</p>
+<p>The returned log likelihood is the log of the sum of the path weights.
+Sampling uses log weights and preserves exact zeros. A very unlikely
+prefix can recover when later observations favour it, and a window of
+zero total weight raises <a class="reference internal" href="python-api.html#tsls.MatchImpossible" title="tsls.MatchImpossible"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.MatchImpossible</span></code></a>. The log likelihood
+from <a class="reference internal" href="python-api.html#tsls.Forward.run" title="tsls.Forward.run"><code class="xref py py-meth docutils literal notranslate"><span class="pre">tsls.Forward.run()</span></code></a> can differ when its numerical floor
+raises zero or very small forward values.</p>
+<section id="interpreting-switches-in-a-draw">
+<h3>Interpreting switches in a draw<a class="headerlink" href="#interpreting-switches-in-a-draw" title="Link to this heading">#</a></h3>
+<p>When all <span class="math notranslate nohighlight">\(n\)</span> nodes are present in every tree and have the same emission
+weight at each site, the expected number of parent changes is
+<span class="math notranslate nohighlight">\(\sum_{j=1}^{m-1} r_j(1-1/n)\)</span> over <span class="math notranslate nohighlight">\(m\)</span> sites. A recombination redraws
+the current node with probability <span class="math notranslate nohighlight">\(1/n\)</span>. Informative observations or
+changes in the available nodes can change that expectation.</p>
+<p>The sc2ts Viterbi calibration fixes the switch odds <span class="math notranslate nohighlight">\(q\)</span> for each
+destination. The corresponding total recombination probability
+<span class="math notranslate nohighlight">\(r=qn/(1-q+qn)\)</span> increases with panel size. On the sc2ts 100k sub-ARG,
+<span class="math notranslate nohighlight">\(q\)</span> was about <span class="math notranslate nohighlight">\(2.41\times10^{-6}\)</span> and <span class="math notranslate nohighlight">\(r\)</span> was 0.21 per site. For three
+queries with single-segment Viterbi paths, posterior draws had about
+6,270 segments over 29,565 sites, yet differed from the Viterbi haplotype
+at only one to three sites. Many parents explain the local alleles equally
+well. With these rates, a switch in one draw provides little evidence for
+a particular recombination breakpoint. <a class="reference internal" href="python-api.html#tsls.switch_odds" title="tsls.switch_odds"><code class="xref py py-func docutils literal notranslate"><span class="pre">tsls.switch_odds()</span></code></a> and
+<a class="reference internal" href="python-api.html#tsls.recombination_probability" title="tsls.recombination_probability"><code class="xref py py-func docutils literal notranslate"><span class="pre">tsls.recombination_probability()</span></code></a> convert between the two rate scales.</p>
+</section>
+<section id="cost-of-a-draw">
+<h3>Cost of a draw<a class="headerlink" href="#cost-of-a-draw" title="Link to this heading">#</a></h3>
+<p>One forward pass records a potential recombination predecessor at each
+site and carries the site of the last sampled recombination with each
+forward value. On recombination the predecessor distribution is the same
+for every destination, so one draw serves all destinations at that site.
+Traceback follows those links from the sampled endpoint. The links take
+eight bytes per site in the window. Each call repeats the forward pass.</p>
+<p>To choose an individual node within a group of equal forward values, the
+sampler descends the tree, scanning child lists along one path. It can do
+this at each site even if traceback uses few of the sampled predecessors.
+On a star tree the scan can visit a number of children proportional to the
+number of leaves at each site. Large polytomies can therefore make a draw
+substantially more expensive than computing the forward matrix.</p>
+</section>
+<section id="haploid-log-likelihoods">
+<h3>Haploid log likelihoods<a class="headerlink" href="#haploid-log-likelihoods" title="Link to this heading">#</a></h3>
+<p>Use <a class="reference internal" href="python-api.html#tsls.log_likelihood" title="tsls.log_likelihood"><code class="xref py py-func docutils literal notranslate"><span class="pre">tsls.log_likelihood()</span></code></a> for the log sum of path weights over a
+window of sites. For repeated calculations, reuse a <a class="reference internal" href="python-api.html#tsls.LogLikelihood" title="tsls.LogLikelihood"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.LogLikelihood</span></code></a>
+object. It uses the same log-space recurrence as <a class="reference internal" href="python-api.html#tsls.PathSampler" title="tsls.PathSampler"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.PathSampler</span></code></a>
+without drawing a path, storing predecessors or saving a forward matrix.</p>
+<p><a class="reference internal" href="python-api.html#tsls.Forward.run" title="tsls.Forward.run"><code class="xref py py-meth docutils literal notranslate"><span class="pre">tsls.Forward.run()</span></code></a> also provides a log likelihood and can be faster.
+Use it when you need the forward matrix. It applies a numerical floor to
+zero and very small forward values. <a class="reference internal" href="python-api.html#tsls.LogLikelihood" title="tsls.LogLikelihood"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.LogLikelihood</span></code></a> applies
+no floor, so impossible paths retain zero weight. If every path has zero
+weight, it raises <a class="reference internal" href="python-api.html#tsls.MatchImpossible" title="tsls.MatchImpossible"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.MatchImpossible</span></code></a>.</p>
+</section>
+</section>
+<section id="diploid-copying">
+<h2>Diploid copying<a class="headerlink" href="#diploid-copying" title="Link to this heading">#</a></h2>
+<p>For a biallelic site let <span class="math notranslate nohighlight">\(g_j\)</span> count copies of allele 1 in an unphased
+genotype. The hidden state is an ordered pair of nodes. Each homolog
+starts and moves independently according to the same model above.
+Both homologs can copy the same node. Given the copied nodes, the
+two allele emissions are independent. Observing only their sum can
+make the two copying paths dependent.
+Thus a matrix <span class="math notranslate nohighlight">\(F\)</span> of pair weights becomes <span class="math notranslate nohighlight">\(T_j^T F T_j\)</span> on entering
+site <span class="math notranslate nohighlight">\(j\)</span>, including the first site. The reverse operation on a matrix
+<span class="math notranslate nohighlight">\(B\)</span> of suffix weights is <span class="math notranslate nohighlight">\(T_j B T_j^T\)</span>.</p>
+<p>Write <span class="math notranslate nohighlight">\(e_a(u)\)</span> for the haploid emission weight of allele <span class="math notranslate nohighlight">\(a\)</span> from node
+<span class="math notranslate nohighlight">\(u\)</span>. Multiply entry <span class="math notranslate nohighlight">\((u,v)\)</span> by <span class="math notranslate nohighlight">\(e_a(u)e_a(v)\)</span> for a homozygote <span class="math notranslate nohighlight">\(2a\)</span>,
+and by <span class="math notranslate nohighlight">\(e_0(u)e_1(v)+e_1(u)e_0(v)\)</span> for a heterozygote. A missing call
+has weight <span class="math notranslate nohighlight">\((1-\mu_j)^2\)</span>. Normalise after each observation. The sum
+of the logs of the forward normalisation factors is the log likelihood.</p>
+<p>To track phase, label the homolog carrying allele 0 at the most recent
+heterozygote in the direction of the pass first. At a heterozygote add
+the incoming matrix to its transpose before applying <span class="math notranslate nohighlight">\(e_0(u)e_1(v)\)</span>.
+This includes both possible labellings, even at the first heterozygote.
+At a cut just after a heterozygote, the entrywise products of prefix
+and suffix matrices sum to the weight for the same phase at the next
+heterozygote. Transposing the suffix gives the opposite phase weight.
+Divide the first by their sum. At a missing site combine both alignments
+and sum by the count of copied alleles, without another emission.
+Observed genotypes keep their given counts.</p>
+<section id="what-rank-controls">
+<span id="sec-diploid-rank"></span><h3>What rank controls<a class="headerlink" href="#what-rank-controls" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">rank</span></code> argument to <a class="reference internal" href="python-api.html#tsls.Diploid.run" title="tsls.Diploid.run"><code class="xref py py-meth docutils literal notranslate"><span class="pre">tsls.Diploid.run()</span></code></a> and <a class="reference internal" href="python-api.html#tsls.diploid" title="tsls.diploid"><code class="xref py py-func docutils literal notranslate"><span class="pre">tsls.diploid()</span></code></a>
+limits how many <strong>pairs of haploid vectors</strong> each of the forward and
+backward passes keeps. Each vector can still give weight to every donor
+in the tree.</p>
+<p>If we knew the phase of every observed heterozygote, we could run the
+haploid model separately on the two homologs. For one such phase history
+<span class="math notranslate nohighlight">\(k\)</span>, let <span class="math notranslate nohighlight">\(p_k(u)\)</span> and <span class="math notranslate nohighlight">\(q_k(v)\)</span> be the normalised weights of copying nodes
+<span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span> on the two homologs. The joint weight matrix for that history
+is the outer product <span class="math notranslate nohighlight">\(p_k q_k^T\)</span>, which has matrix rank one. With unknown
+phase we add these products, weighted by the relative support <span class="math notranslate nohighlight">\(w_k\)</span> for
+each history. For example, the forward matrix at a site is represented as</p>
+<div class="math notranslate nohighlight">
+\[
+\widehat F(u,v) = \sum_{k=1}^{K} w_k\,p_k(u)\,q_k(v),
+\qquad \sum_{k=1}^{K} w_k = 1.
+\]</div>
+<p>The matrix has rank at most <span class="math notranslate nohighlight">\(K\)</span>. Its actual rank can be smaller if the
+vectors are linearly dependent. The argument <code class="docutils literal notranslate"><span class="pre">rank</span></code> sets an upper bound
+<span class="math notranslate nohighlight">\(R\)</span> on <span class="math notranslate nohighlight">\(K\)</span>. It accepts positive powers of two (1, 2, 4, 8, 16, …),
+with four as the default.</p>
+<p>The first observed heterozygote fixes the homolog labels. Each subsequent
+one introduces two possibilities for each history. Allele 1 can be on
+the same homolog as at the preceding heterozygote or on the other one.
+Homozygous and missing calls introduce no new phase choices.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Observed heterozygotes passed</p></th>
+<th class="head text-right"><p>Unmerged histories</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">rank=1</span></code></p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">rank=2</span></code></p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">rank=4</span></code></p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">rank=8</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>0 or 1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>1</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>2</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>2</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>3</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>4</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>10</p></td>
+<td class="text-right"><p>512</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>8</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>When doubling would exceed the cap, the algorithm merges histories that
+differ only in the oldest retained phase choice. A cap of <span class="math notranslate nohighlight">\(R=2^b\)</span> keeps
+the last <span class="math notranslate nohighlight">\(b\)</span> choices explicit in each direction. Rank one therefore
+merges at every heterozygote after the first. Each doubling of the cap
+retains one more choice. Older observations still affect the weights and
+donor vectors. If the entire query contains at most <span class="math notranslate nohighlight">\(b+1\)</span> heterozygotes,
+neither pass merges any histories and the calculation is exact up to
+rounding.</p>
+</section>
+<section id="storage-and-computation">
+<h3>Storage and computation<a class="headerlink" href="#storage-and-computation" title="Link to this heading">#</a></h3>
+<p>A dense matrix needs <span class="math notranslate nohighlight">\(n_j^2\)</span> values at site <span class="math notranslate nohighlight">\(j\)</span>. The factorisation needs
+<span class="math notranslate nohighlight">\(2K n_j\)</span> vector entries and <span class="math notranslate nohighlight">\(K\)</span> weights per direction. For example, with
+10,000 donors a dense matrix has 100 million entries. At the cap, rank
+four uses 80,000 vector entries and rank eight uses 160,000. Combining
+the two passes for a posterior requires comparing every forward component
+with every backward component. Doubling the cap can quadruple this work,
+from 16 pairs at rank four to 64 at rank eight. Subtree maps and
+overlaps also need space quadratic in the number of components.</p>
+<p>For a query with <span class="math notranslate nohighlight">\(h\)</span> observed heterozygotes, the solver allocates space
+for <span class="math notranslate nohighlight">\(C=\min(R,2^{\max(0,h-1)})\)</span> components. For example, with three
+heterozygotes even <code class="docutils literal notranslate"><span class="pre">rank=32</span></code> needs room for only four components.
+The workspace belongs to one run. For concurrent queries, share the
+index and give each worker its own solver.</p>
+</section>
+<section id="forward-checkpoints-and-memory-use">
+<span id="sec-diploid-checkpoints"></span><h3>Forward checkpoints and memory use<a class="headerlink" href="#forward-checkpoints-and-memory-use" title="Link to this heading">#</a></h3>
+<p>At site <span class="math notranslate nohighlight">\(j\)</span> the posterior combines a prefix through <span class="math notranslate nohighlight">\(j\)</span> and a suffix
+strictly after <span class="math notranslate nohighlight">\(j\)</span>. Keeping all the prefixes would need <span class="math notranslate nohighlight">\(m\)</span> snapshots
+for <span class="math notranslate nohighlight">\(m\)</span> sites. Instead the solver saves checkpoints, then replays blocks
+of the prefix as it works backwards. Each snapshot includes donor IDs,
+the two columns per component, component weights and orientation state.
+Donor IDs matter because the active list may have a different order when
+the same tree is reached from the other direction.</p>
+<section id="subtree-updates">
+<h4>Subtree updates<a class="headerlink" href="#subtree-updates" title="Link to this heading">#</a></h4>
+<p>Phased and diploid imputation share one subtree algorithm. Each phased
+site can have a different number of alleles. Diploid imputation requires
+biallelic sites. Every donor, including a non-leaf, contributes one
+row <span class="math notranslate nohighlight">\(x\)</span> of width <span class="math notranslate nohighlight">\(w=1\)</span> or <span class="math notranslate nohighlight">\(w=2C\)</span>. A subtree stores its donor count,
+sum of rows and a pending map <span class="math notranslate nohighlight">\(x\mapsto Ax+b\)</span>. The corresponding sum
+update is <span class="math notranslate nohighlight">\(S\mapsto AS+nb\)</span> for <span class="math notranslate nohighlight">\(n\)</span> donors. A virtual root joins the
+forest and contributes no row.</p>
+<p>At a tree boundary open the ancestor paths of affected edges, pushing
+pending maps onto the node’s own row and its children. Mark a donor as
+discontinuous only if isolated after processing the entire boundary.
+Count its lost mass once, even across several departures. At a site open
+mutation paths too. Each exposed donor and each unopened child subtree
+inherits the closest mutation, or the ancestral allele. These disjoint
+parts give allele sums without subtraction. Use the transition to update
+each sum, derive the observation multipliers and compose both operations
+into one map per allele. The diploid maps combine
+the branch weights, orientations and adjacent merges described above.
+For missing genotypes in the conserving model, only the transition
+changes the donor rows. The common emission contributes to the forward
+normalisation factor.</p>
+<p>Append a constant one to each row. During smoothing store the sum of
+outer products of augmented prefix and suffix rows, <strong>before</strong> the two
+pending maps. Applying augmented maps <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span> gives <span class="math notranslate nohighlight">\(A P B^T\)</span> for
+overlap <span class="math notranslate nohighlight">\(P\)</span>. During replay, save the previous prefix rows and maps on
+first modification at each site. Moving backwards, push the current
+suffix maps before restoring children. Restore prefix maps from the log
+and rebuild exposed overlaps from child summaries. This works even for
+zero emissions, complete recombination and singular merges.</p>
+<p>For <span class="math notranslate nohighlight">\(K\)</span> exposed nodes and adjacent unopened subtrees, dense composition
+and overlap work costs at most <span class="math notranslate nohighlight">\(O(K w^3)\)</span> per site plus edge traversal.
+A star can still require visiting all donors. The first pass measures
+how many rows would need saving during replay. It ends a block after
+1,024 sites or when the estimated log reaches 512 MiB. A single site’s
+edits can push the log beyond this threshold. Each checkpoint stores the
+active rows, so checkpoint processing is linear in panel size per block.
+With <span class="math notranslate nohighlight">\(D\)</span> maximum active donors, <span class="math notranslate nohighlight">\(B\)</span> blocks, <span class="math notranslate nohighlight">\(n\)</span> total nodes and <span class="math notranslate nohighlight">\(m\)</span> sites,
+the workspace takes <span class="math notranslate nohighlight">\(O(n + Dw^2 + DwB + m)\)</span> plus one block’s log and
+allele-specific maps and overlaps.</p>
+<p>Both solvers preserve zero emissions. A zero total weight raises
+<a class="reference internal" href="python-api.html#tsls.MatchImpossible" title="tsls.MatchImpossible"><code class="xref py py-class docutils literal notranslate"><span class="pre">tsls.MatchImpossible</span></code></a>. This can differ from the compressed
+forward and backward matrices when their numerical floor raises
+zero or very small values. Changing summation order can also change
+hard phase calls when a link probability is near one half.</p>
+</section>
+</section>
+<section id="when-is-a-merge-accurate">
+<h3>When is a merge accurate?<a class="headerlink" href="#when-is-a-merge-accurate" title="Link to this heading">#</a></h3>
+<p>The approximation assumes that, <strong>given the retained phase choices</strong>,
+forgetting an older choice leaves little dependence between the two
+current donors. Independence of the two haploid copying processes before
+observing the genotypes does not ensure this. An unphased observation can
+support two particular donor pairs while ruling out other combinations
+of those same donors.</p>
+<p>For example, suppose two equally likely histories put all their weight
+on pairs <span class="math notranslate nohighlight">\((A,B)\)</span> and <span class="math notranslate nohighlight">\((C,D)\)</span> respectively. After merging, each homolog
+still has the same two possible donors with equal probability. But the
+merged product gives probability <span class="math notranslate nohighlight">\(1/4\)</span> to each of <span class="math notranslate nohighlight">\((A,B)\)</span>, <span class="math notranslate nohighlight">\((A,D)\)</span>,
+<span class="math notranslate nohighlight">\((C,B)\)</span> and <span class="math notranslate nohighlight">\((C,D)\)</span>. Half the weight now goes to pairs that neither
+history supported.</p>
+<p>More generally, let <span class="math notranslate nohighlight">\(w_1,w_2\)</span> be the weights of the histories being
+merged, with <span class="math notranslate nohighlight">\(w=w_1+w_2&gt;0\)</span>. The replacement is <span class="math notranslate nohighlight">\(w\bar p\bar q^T\)</span>, where
+<span class="math notranslate nohighlight">\(\bar p=(w_1p_1+w_2p_2)/w\)</span> and likewise for <span class="math notranslate nohighlight">\(\bar q\)</span>. It preserves both
+donor marginals exactly at this step. The sum of the absolute changes
+over all donor pairs is</p>
+<div class="math notranslate nohighlight">
+\[
+\sum_{u,v} \left|
+w_1 p_1(u)q_1(v) + w_2 p_2(u)q_2(v) - w\bar p(u)\bar q(v)
+\right|
+= \frac{w_1 w_2}{w}\,\lVert p_1-p_2\rVert_1\,\lVert q_1-q_2\rVert_1.
+\]</div>
+<p>Thus a merge changes little if one history has very little weight or
+if the histories give similar donor distributions for <strong>either</strong> homolog.
+For instance, recombination can erase the influence of an old phase
+choice. The approximation is more vulnerable when several histories
+remain plausible and imply different donors on <strong>both</strong> homologs. Closely
+spaced heterozygotes with little recombination can force a merge while
+an older choice still matters.</p>
+<p>The algorithm merges by age without checking these conditions. The
+formula measures one merge. Later observations can favour a pair whose
+weight changed, and repeated merges can affect the likelihood, imputed
+genotypes and phase probabilities. There is no general error bound for
+these outputs. Comparing results at successive powers of two can reveal
+sensitivity to the cap. Agreement alone cannot establish accuracy when
+both settings discard older phase information.</p>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="pruning.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Pruning the Viterbi algorithm</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="python-api.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Python API</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#copying-paths">Copying paths</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-the-models-are-related">How the models are related</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alleles-and-missing-observations">Alleles and missing observations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interpreting-results">Interpreting results</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#viterbi-pruning">Viterbi pruning</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tied-viterbi-nodes">Tied Viterbi nodes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#posterior-path-sampling">Posterior path sampling</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpreting-switches-in-a-draw">Interpreting switches in a draw</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cost-of-a-draw">Cost of a draw</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#haploid-log-likelihoods">Haploid log likelihoods</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#diploid-copying">Diploid copying</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-rank-controls">What rank controls</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#storage-and-computation">Storage and computation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#forward-checkpoints-and-memory-use">Forward checkpoints and memory use</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#subtree-updates">Subtree updates</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#when-is-a-merge-accurate">When is a merge accurate?</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Tskit Developers
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
