@@ -1,0 +1,29 @@
+{
+  "content": [
+    {
+      "content": null,
+      "created": "2026-12-10T23:07:39.290923Z",
+      "format": null,
+      "hash": null,
+      "hash_algorithm": null,
+      "last_modified": "2026-12-10T23:07:39.290923Z",
+      "mimetype": null,
+      "name": "WhatIsAnARG",
+      "path": "json/WhatIsAnARG",
+      "size": null,
+      "type": "directory",
+      "writable": true
+    }
+  ],
+  "created": "2026-12-10T23:07:39.288472Z",
+  "format": "json",
+  "hash": null,
+  "hash_algorithm": null,
+  "last_modified": "2026-12-10T23:07:39.288472Z",
+  "mimetype": null,
+  "name": "json",
+  "path": "json",
+  "size": null,
+  "type": "directory",
+  "writable": true
+}
